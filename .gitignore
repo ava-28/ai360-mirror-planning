@@ -1,0 +1,136 @@
+# ---------------------------------------------------------------
+# Python environments and caches
+# ---------------------------------------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---------------------------------------------------------------
+# Jupyter
+# ---------------------------------------------------------------
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------
+# Editors, IDEs, operating system
+# ---------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Icon?
+
+# ---------------------------------------------------------------
+# Secrets, credentials, environment variables
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets*
+credentials*.json
+*token*.json
+kaggle.json
+
+# ---------------------------------------------------------------
+# Private documents (originals contain personal information)
+# ---------------------------------------------------------------
+admin/proposals/original/*
+!admin/proposals/original/.gitkeep
+
+# Paper PDFs (copyrighted; keep citations in literature/bibliography/)
+literature/papers/*
+!literature/papers/.gitkeep
+
+# ---------------------------------------------------------------
+# Large datasets (regenerate from configs and seeds)
+# data/metadata/ and data/splits/ remain tracked.
+# ---------------------------------------------------------------
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/rgb/*
+!data/rgb/.gitkeep
+data/masks/*
+!data/masks/.gitkeep
+
+# External real-photo datasets, if downloaded
+datasets/
+
+# ---------------------------------------------------------------
+# Model checkpoints and weights
+# ---------------------------------------------------------------
+checkpoints/*
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+
+# Library and experiment-tracking caches
+.cache/
+hf_cache/
+wandb/
+mlruns/
+lightning_logs/
+runs/tensorboard/
+
+# ---------------------------------------------------------------
+# Experiment scratch and large outputs
+# Small results (configs, metrics, summaries, report figures, metadata)
+# ARE tracked. Use `git add -f <file>` for deliberate exceptions.
+# ---------------------------------------------------------------
+tmp/
+scratch/
+*.tmp
+results/runs/*/raw/
+results/runs/*/scratch/
+results/logs/*.log
+!results/logs/.gitkeep
+
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# Simulation videos and bulk renders
+*.mp4
+*.mov
+*.avi
+*.mkv
+environment/**/output/
+environment/**/renders/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
