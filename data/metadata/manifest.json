@@ -1,0 +1,200 @@
+{
+  "splits": {
+    "train": {
+      "count": 4000,
+      "git_commit": "6f74a1a7ac9e126407b13010ef4bd1ee4be7043e",
+      "mujoco_version": "4.0.1",
+      "generated_utc": "2026-12-01T01:31:32+00:00"
+    },
+    "val": {
+      "count": 500,
+      "git_commit": "6f74a1a7ac9e126407b13010ef4bd1ee4be7043e",
+      "mujoco_version": "4.0.1",
+      "generated_utc": "2026-12-01T01:31:32+00:00"
+    },
+    "test": {
+      "count": 1000,
+      "git_commit": "6f74a1a7ac9e126407b13010ef4bd1ee4be7043e",
+      "mujoco_version": "4.0.1",
+      "generated_utc": "2026-12-01T01:31:32+00:00"
+    },
+    "test_heldout": {
+      "count": 200,
+      "git_commit": "6f74a1a7ac9e126407b13010ef4bd1ee4be7043e",
+      "mujoco_version": "4.0.1",
+      "generated_utc": "2026-12-01T01:31:32+00:00"
+    }
+  },
+  "dataset": "mirror_dataset_v1",
+  "config_file": "configs/dataset_v1.json",
+  "config": {
+    "name": "mirror_dataset_v1",
+    "description": "Synthetic MuJoCo mirror scenes (D1). All lengths in metres, angles in degrees.",
+    "image_size": 256,
+    "splits": {
+      "train": {
+        "first_seed": 0,
+        "count": 4000,
+        "palettes": "seen"
+      },
+      "val": {
+        "first_seed": 10000,
+        "count": 500,
+        "palettes": "seen"
+      },
+      "test": {
+        "first_seed": 20000,
+        "count": 1000,
+        "palettes": "seen"
+      },
+      "test_heldout": {
+        "first_seed": 30000,
+        "count": 200,
+        "palettes": "heldout"
+      }
+    },
+    "camera": {
+      "pos": [
+        0.0,
+        -2.2,
+        1.4
+      ],
+      "euler": [
+        65.0,
+        0.0,
+        0.0
+      ],
+      "fovy": 55.0
+    },
+    "room": {
+      "half_x": [
+        2.5,
+        4.0
+      ],
+      "half_y": [
+        2.8,
+        4.0
+      ],
+      "wall_half_height": [
+        1.1,
+        1.6
+      ]
+    },
+    "textures": {
+      "num_hue_bands": 20,
+      "heldout_hue_bands": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "seen_patterns": [
+        "checker",
+        "gradient",
+        "flat_random",
+        "flat_edge"
+      ],
+      "heldout_patterns": [
+        "flat_cross"
+      ],
+      "floor_texrepeat": [
+        2,
+        8
+      ],
+      "saturation": [
+        0.15,
+        0.7
+      ],
+      "value": [
+        0.3,
+        0.9
+      ]
+    },
+    "lighting": {
+      "num_lights": [
+        1,
+        2
+      ],
+      "diffuse": [
+        0.4,
+        0.9
+      ],
+      "height": [
+        2.0,
+        3.0
+      ],
+      "cast_shadow_prob": 0.7,
+      "headlight_ambient": [
+        0.15,
+        0.4
+      ],
+      "headlight_diffuse": [
+        0.2,
+        0.5
+      ]
+    },
+    "objects": {
+      "count": [
+        3,
+        8
+      ],
+      "types": [
+        "box",
+        "sphere",
+        "cylinder",
+        "ellipsoid"
+      ],
+      "size": [
+        0.06,
+        0.25
+      ],
+      "min_y_ahead_of_camera": 0.6,
+      "clearance": 0.1,
+      "max_placement_tries": 200
+    },
+    "mirror": {
+      "present_prob": 0.5,
+      "center_x": [
+        -1.8,
+        1.8
+      ],
+      "center_y": [
+        0.3,
+        2.6
+      ],
+      "half_width": [
+        0.3,
+        0.8
+      ],
+      "half_height": [
+        0.3,
+        0.7
+      ],
+      "on_floor_prob": 0.6,
+      "raised_bottom": [
+        0.05,
+        0.35
+      ],
+      "yaw_offset": [
+        -35.0,
+        35.0
+      ],
+      "wall_margin": 0.15,
+      "reflectance": [
+        0.8,
+        1.0
+      ],
+      "tint_value": [
+        0.05,
+        0.25
+      ],
+      "frame_prob": 0.5,
+      "frame_margin": [
+        0.02,
+        0.06
+      ],
+      "half_thickness": 0.01
+    }
+  },
+  "last_run_seconds": 243.8
+}
