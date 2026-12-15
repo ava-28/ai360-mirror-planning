@@ -134,3 +134,39 @@ environment/**/renders/
 *.out
 *.synctex.gz
 *.toc
+.venv-analysis/
+
+# ---------------------------------------------------------------
+# Kept local until the project is final (unpublished results and designs)
+# ---------------------------------------------------------------
+results/confirm*/
+configs/confirm_v1.json
+data/splits/confirm.txt
+data/metadata/confirm.jsonl
+results/phase6_design/
+experiments/phase6/
+results/novelty_audit/
+reports/first_report/
+
+# Other result sets not yet released (only E1-E5 summaries and figures are public)
+results/U1*/
+results/heldout*/
+results/benchmark/
+results/projection/
+results/uncertainty_audit*/
+results/figures/dataset_v1/
+results/figures/planning/
+results/figures/trajectory_planner/
+results/summaries/*.json
+results/tables/trajectory_planner_validation.md
+results/planning_summary*.md
+results/report.html
+results/_to_delete/
+
+# Bulk run outputs, run locks, archives
+outputs/
+results/**/runs/
+LOCK
+*.gz
+environment/analysis/README.md
+environment/analysis/check_phase4_reproduction.py
