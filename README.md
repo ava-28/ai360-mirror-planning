@@ -29,15 +29,6 @@ and does this beat hard thresholding at matched compute?
   probabilities minimize collisions at fixed path length.
 - H3: The best guidance scale depends on the sampler; few-step samplers degrade first.
 
-**Scope.** Simulation only (MuJoCo), RGB only, fixed elevated camera.
-
-**Data.** Scenes are regenerated from `configs/dataset_v1.json` and their seeds with
-`environment/scenes/generate_dataset.py`. The metadata and split files in `data/` are tracked, so a regenerated dataset
-can be checked against them. The 10,000-scene confirmatory metadata (`data/metadata/confirm.jsonl`, not committed) is
-regenerated the same way from its own configuration and seeds; a regenerated copy must have SHA-256
-`8911af11993d2fa36f614fb12a9cc0de2d2fd444ea053af6ee7b3865faf3f26f`.
-
-
 ## Figures
 
 **Guided planning examples.** Eight scenes drawn at random from those where unguided planning (B1, grey) hit the
@@ -57,6 +48,14 @@ perception (B1), with the exact mirror position (B0), and with guidance from the
 true mirror; red: paths that collide.
 
 <img src="results/E2_oracle/figures/examples.png" alt="E2 oracle planning examples" width="600">
+
+**Scope.** Simulation only (MuJoCo), RGB only, fixed elevated camera.
+
+**Data.** Scenes are regenerated from `configs/dataset_v1.json` and their seeds with
+`environment/scenes/generate_dataset.py`. The metadata and split files in `data/` are tracked, so a regenerated dataset
+can be checked against them. The 10,000-scene confirmatory metadata (`data/metadata/confirm.jsonl`, not committed) is
+regenerated the same way from its own configuration and seeds; a regenerated copy must have SHA-256
+`8911af11993d2fa36f614fb12a9cc0de2d2fd444ea053af6ee7b3865faf3f26f`.
 
 ## Current status (in progress)
 
