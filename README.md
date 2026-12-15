@@ -31,74 +31,12 @@ and does this beat hard thresholding at matched compute?
 
 **Scope.** Simulation only (MuJoCo), RGB only, fixed elevated camera.
 
-## Repository structure
-
-```text
-AI360/
-├── README.md, JOURNAL.md, PROJECT_GUIDELINES.md, requirements.txt
-├── environment/         MuJoCo scene generator (scenes/), rendering/, dependency locks (planning/, analysis/)
-├── data/                metadata/ and splits/ (tracked); rendered images and masks are Git-ignored
-├── perception/          SegFormer model, dataset, corruptions, training, inference, evaluation
-├── calibration/         temperature scaling, calibration metrics (ECE, NLL, Brier)
-├── geometry/            camera model and floor projection of mirror probabilities
-├── guidance/            method_2_pixel_uncertainty/ (log-survival guidance); methods 1 and 3 are placeholders
-├── trajectory_planner/  diffusion trajectory planner (Gaussian-mixture prior, VP-SDE, reverse sampler), own tests
-├── planning/integration/  guided reverse sampler connecting perception to the planner
-├── experiments/         E1 detector, E2 baselines, E3-E5 sweeps, projection, U1 and held-out evaluation code
-├── scripts/             entry points: dataset validation, overnight E1 / planning runs, Colab packing
-├── tests/               calibration and projection tests
-├── notebooks/           E1_segformer_colab.ipynb (alternative to local MPS training)
-├── configs/             dataset configuration
-├── results/             E1-E5 summary tables and figures; paired statistics in tables/
-├── admin/, literature/, theory/, research_extension/   proposal notes, reading notes, theory notes, future work
-└── checkpoints/         Git-ignored (model weights are not committed)
-```
-
-Not committed: rendered images, masks, model checkpoints, virtual environments, per-scene bulk run outputs, and results
-that will be released once the project is final.
-
-## Setup
-
-Python **3.12.0** (CPython), tested on macOS (Apple silicon, PyTorch MPS for detector training).
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-```
-
-Two exact `pip freeze` locks are kept:
-
-| environment | lock | used for |
-|---|---|---|
-| planning / detector (`.venv`) | `environment/planning/requirements-planning.lock.txt` (= `requirements.txt`) | rendering, detector, calibration, planning; numpy 2.5.5, torch 2.15.0, transformers 5.26.0, mujoco 4.0.1 |
-| statistical analysis (`.venv-analysis`) | `environment/analysis/requirements-analysis.lock.txt` | paired statistics and analysis; numpy 2.2.6, scipy 1.18.1, pandas 2.3.3 |
-
-```bash
-python3.12 -m venv .venv-analysis
-.venv-analysis/bin/pip install -r environment/analysis/requirements-analysis.lock.txt
-```
-
 **Data.** Scenes are regenerated from `configs/dataset_v1.json` and their seeds with
 `environment/scenes/generate_dataset.py`. The metadata and split files in `data/` are tracked, so a regenerated dataset
 can be checked against them. The 10,000-scene confirmatory metadata (`data/metadata/confirm.jsonl`, not committed) is
 regenerated the same way from its own configuration and seeds; a regenerated copy must have SHA-256
 `8911af11993d2fa36f614fb12a9cc0de2d2fd444ea053af6ee7b3865faf3f26f`.
 
-## Running
-
-```bash
-source .venv/bin/activate
-# tests
-python tests/test_calibration.py && python tests/test_projection_guidance.py && python tests/test_projection_support.py
-python -m trajectory_planner.tests.run_tests
-python scripts/validate_dataset.py
-
-# training and evaluation
-bash scripts/overnight_e1.sh            # E1: zero-shot baseline, fine-tuning (3 seeds), temperature scaling, evaluation (MPS)
-bash scripts/overnight_planning.sh      # E2-E5 planning runs (CPU)
-python -m experiments.collect_planning  # matched summary tables and figures
-python -m experiments.paired_stats      # paired scene-clustered bootstrap statistics
-```
 
 ## Figures
 
@@ -113,11 +51,6 @@ Detector input with noise 0.05, lambda = 1. These scenes are selected successes,
 fine-tuned SegFormer seeds, with per-image IoU. The last two rows are mirror-free scenes.
 
 <img src="results/E1/figures/qualitative_test.png" alt="E1 qualitative detector predictions" width="700">
-
-**Calibration (E1, test).** Reliability diagrams for pixel- and column-level probabilities, before and after
-temperature scaling; the dashed line is perfect calibration.
-
-<img src="results/E1/figures/reliability_test.png" alt="E1 reliability diagrams" width="700">
 
 **Planning with an oracle mask (E2).** 16 sampled paths per scene from start (green) to goal (red star) with no
 perception (B1), with the exact mirror position (B0), and with guidance from the ground-truth mask (B2). Grey: B2 occupancy map from the ground-truth mask; black:
