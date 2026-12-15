@@ -102,6 +102,13 @@ python -m experiments.paired_stats      # paired scene-clustered bootstrap stati
 
 ## Figures
 
+**Guided planning examples.** Eight scenes drawn at random from those where unguided planning (B1, grey) hit the
+mirror in at least 8 of 16 paths and probability guidance (M2A, blue) in none; binary-mask guidance (B3A) in black.
+Blue shading: detector probability in the image and the floor map that guides B3A and M2A; orange: true mirror base.
+Detector input with noise 0.05, lambda = 1. These scenes are selected successes, not a random sample of outcomes.
+
+<img src="docs/figures/gallery_successes.png" alt="Guided planning examples: B1, B3A and M2A paths" width="800">
+
 **Detector predictions (E1, test scenes).** RGB input, ground-truth mask, zero-shot ADE20K baseline and the three
 fine-tuned SegFormer seeds, with per-image IoU. The last two rows are mirror-free scenes.
 
