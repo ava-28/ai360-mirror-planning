@@ -1,0 +1,34 @@
+{
+  "config": {
+    "methods": [
+      "M2"
+    ],
+    "data": "data",
+    "split": "test",
+    "n_scenes": 100,
+    "samples": 16,
+    "steps": 200,
+    "lam": 1.0,
+    "detector": "outputs/seed0",
+    "zero_shot": "outputs/zero_shot",
+    "e1_metrics": "results/E1/e1_metrics.json",
+    "temp_scale": 0.25,
+    "out": "results/E4_temperature/scale_0.25"
+  },
+  "seconds": 68.91715288162231,
+  "M2": {
+    "mirror_scenes": 50,
+    "collision_rate": 0.06625,
+    "collision_rate_95ci": [
+      0.019968750000000004,
+      0.12875
+    ],
+    "collision_rate_floor_contact": 0.0,
+    "collision_rate_raised": 0.1325,
+    "path_length_mirror": 4.61945361238075,
+    "free_scenes": 48,
+    "path_length_free": 4.440743415902536,
+    "wide_detour_rate_free": 0.3854166666666667,
+    "sampling_seconds_per_scene": 0.6765904664993286
+  }
+}

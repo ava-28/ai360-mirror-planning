@@ -1,0 +1,50 @@
+{
+  "config": {
+    "methods": [
+      "M2",
+      "B2"
+    ],
+    "data": "data",
+    "split": "test",
+    "n_scenes": 100,
+    "samples": 16,
+    "steps": 50,
+    "lam": 1.0,
+    "detector": "outputs/seed0",
+    "zero_shot": "outputs/zero_shot",
+    "e1_metrics": "results/E1/e1_metrics.json",
+    "temp_scale": 1.0,
+    "out": "results/E5_sampling/steps_50"
+  },
+  "seconds": 48.46063494682312,
+  "M2": {
+    "mirror_scenes": 50,
+    "collision_rate": 0.075,
+    "collision_rate_95ci": [
+      0.02375,
+      0.1375
+    ],
+    "collision_rate_floor_contact": 0.0,
+    "collision_rate_raised": 0.15,
+    "path_length_mirror": 9.995863391271648,
+    "free_scenes": 48,
+    "path_length_free": 9.559476578625443,
+    "wide_detour_rate_free": 0.38671875,
+    "sampling_seconds_per_scene": 0.26803673028945924
+  },
+  "B2": {
+    "mirror_scenes": 50,
+    "collision_rate": 0.0925,
+    "collision_rate_95ci": [
+      0.03625,
+      0.16125
+    ],
+    "collision_rate_floor_contact": 0.0075,
+    "collision_rate_raised": 0.1775,
+    "path_length_mirror": 9.947277124587515,
+    "free_scenes": 48,
+    "path_length_free": 9.5595385077895,
+    "wide_detour_rate_free": 0.3880208333333333,
+    "sampling_seconds_per_scene": 0.19282052516937256
+  }
+}

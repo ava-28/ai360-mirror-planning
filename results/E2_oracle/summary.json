@@ -1,0 +1,100 @@
+{
+  "config": {
+    "data": "data",
+    "split": "test",
+    "n_scenes": 200,
+    "samples": 16,
+    "steps": 200,
+    "lam": 1.0,
+    "out": "results/E2_oracle"
+  },
+  "goal_blocked_scenes": 8,
+  "B1": {
+    "all": {
+      "scenes": 192,
+      "collision_rate": 0.3323567708333333,
+      "scenes_with_any_collision": 0.7447916666666666,
+      "path_length": 4.4421174744751575,
+      "median_clearance": 0.43573561893134416,
+      "collision_rate_95ci": [
+        0.2913330078125,
+        0.37469889322916655
+      ]
+    },
+    "floor_contact": {
+      "scenes": 106,
+      "collision_rate": 0.3242924528301887,
+      "scenes_with_any_collision": 0.7547169811320755,
+      "path_length": 4.436300455980448,
+      "median_clearance": 0.436347055867787
+    },
+    "raised": {
+      "scenes": 86,
+      "collision_rate": 0.342296511627907,
+      "scenes_with_any_collision": 0.7325581395348837,
+      "path_length": 4.4492872879686365,
+      "median_clearance": 0.43573561893134416
+    }
+  },
+  "B0": {
+    "all": {
+      "scenes": 192,
+      "collision_rate": 0.07454427083333333,
+      "scenes_with_any_collision": 0.140625,
+      "path_length": 4.519120922816939,
+      "median_clearance": 0.8338847176418355,
+      "collision_rate_95ci": [
+        0.0442626953125,
+        0.10775553385416661
+      ]
+    },
+    "floor_contact": {
+      "scenes": 106,
+      "collision_rate": 0.07075471698113207,
+      "scenes_with_any_collision": 0.12264150943396226,
+      "path_length": 4.5097422202264195,
+      "median_clearance": 0.8526440100927015
+    },
+    "raised": {
+      "scenes": 86,
+      "collision_rate": 0.07921511627906977,
+      "scenes_with_any_collision": 0.16279069767441862,
+      "path_length": 4.530680719033162,
+      "median_clearance": 0.827722014760678
+    }
+  },
+  "B2": {
+    "all": {
+      "scenes": 192,
+      "collision_rate": 0.09798177083333333,
+      "scenes_with_any_collision": 0.234375,
+      "path_length": 4.72287548156364,
+      "median_clearance": 0.8758018370288073,
+      "collision_rate_95ci": [
+        0.06315104166666667,
+        0.13736979166666666
+      ]
+    },
+    "floor_contact": {
+      "scenes": 106,
+      "collision_rate": 0.027122641509433963,
+      "scenes_with_any_collision": 0.0660377358490566,
+      "path_length": 4.785185581967389,
+      "median_clearance": 0.9162686325521429
+    },
+    "raised": {
+      "scenes": 86,
+      "collision_rate": 0.18531976744186046,
+      "scenes_with_any_collision": 0.4418604651162791,
+      "path_length": 4.6460746601357625,
+      "median_clearance": 0.826488982002678
+    }
+  },
+  "B2_map": {
+    "coverage_floor_contact": 0.8849020256076137,
+    "coverage_raised": 0.08007878445080407,
+    "extra_area_m2_floor_contact": 0.3179639639639641,
+    "extra_area_m2_raised": 0.5973977528089888
+  },
+  "seconds": 1618.7886898517609
+}

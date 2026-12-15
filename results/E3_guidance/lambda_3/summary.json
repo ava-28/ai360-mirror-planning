@@ -1,0 +1,50 @@
+{
+  "config": {
+    "methods": [
+      "M2",
+      "B3"
+    ],
+    "data": "data",
+    "split": "test",
+    "n_scenes": 100,
+    "samples": 16,
+    "steps": 200,
+    "lam": 3.0,
+    "detector": "outputs/seed0",
+    "zero_shot": "outputs/zero_shot",
+    "e1_metrics": "results/E1/e1_metrics.json",
+    "temp_scale": 1.0,
+    "out": "results/E3_guidance/lambda_3"
+  },
+  "seconds": 212.86355996131897,
+  "M2": {
+    "mirror_scenes": 50,
+    "collision_rate": 0.06125,
+    "collision_rate_95ci": [
+      0.0175,
+      0.11753124999999982
+    ],
+    "collision_rate_floor_contact": 0.0,
+    "collision_rate_raised": 0.1225,
+    "path_length_mirror": 4.899041964316335,
+    "free_scenes": 48,
+    "path_length_free": 4.45205462929208,
+    "wide_detour_rate_free": 0.40234375,
+    "sampling_seconds_per_scene": 1.1996895623207093
+  },
+  "B3": {
+    "mirror_scenes": 50,
+    "collision_rate": 0.06,
+    "collision_rate_95ci": [
+      0.01625,
+      0.11753124999999982
+    ],
+    "collision_rate_floor_contact": 0.0,
+    "collision_rate_raised": 0.12,
+    "path_length_mirror": 4.964002415150392,
+    "free_scenes": 48,
+    "path_length_free": 4.440743415902536,
+    "wide_detour_rate_free": 0.3854166666666667,
+    "sampling_seconds_per_scene": 0.9044520497322083
+  }
+}

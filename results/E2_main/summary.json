@@ -1,0 +1,130 @@
+{
+  "config": {
+    "methods": [
+      "B1",
+      "B0",
+      "B2",
+      "B3",
+      "M1",
+      "M2",
+      "M2zs"
+    ],
+    "data": "data",
+    "split": "test",
+    "n_scenes": 200,
+    "samples": 16,
+    "steps": 200,
+    "lam": 1.0,
+    "detector": "outputs/seed0",
+    "zero_shot": "outputs/zero_shot",
+    "e1_metrics": "results/E1/e1_metrics.json",
+    "temp_scale": 1.0,
+    "out": "results/E2_main"
+  },
+  "seconds": 1256.549152135849,
+  "B1": {
+    "mirror_scenes": 104,
+    "collision_rate": 0.31790865384615385,
+    "collision_rate_95ci": [
+      0.2662109375,
+      0.37680288461538464
+    ],
+    "collision_rate_floor_contact": 0.3261363636363636,
+    "collision_rate_raised": 0.3086734693877551,
+    "path_length_mirror": 4.438594051204392,
+    "free_scenes": 92,
+    "path_length_free": 4.439960815566998,
+    "wide_detour_rate_free": 0.38383152173913043,
+    "sampling_seconds_per_scene": 0.016585148572921753
+  },
+  "B0": {
+    "mirror_scenes": 104,
+    "collision_rate": 0.0673076923076923,
+    "collision_rate_95ci": [
+      0.029447115384615384,
+      0.11598557692307693
+    ],
+    "collision_rate_floor_contact": 0.07386363636363637,
+    "collision_rate_raised": 0.05994897959183673,
+    "path_length_mirror": 4.4859283002585615,
+    "free_scenes": 92,
+    "path_length_free": 4.439960815566998,
+    "wide_detour_rate_free": 0.38383152173913043,
+    "sampling_seconds_per_scene": 0.038567546606063846
+  },
+  "B2": {
+    "mirror_scenes": 104,
+    "collision_rate": 0.09975961538461539,
+    "collision_rate_95ci": [
+      0.05407151442307693,
+      0.1544471153846154
+    ],
+    "collision_rate_floor_contact": 0.01818181818181818,
+    "collision_rate_raised": 0.1913265306122449,
+    "path_length_mirror": 4.638936419068624,
+    "free_scenes": 92,
+    "path_length_free": 4.439960815566998,
+    "wide_detour_rate_free": 0.38383152173913043,
+    "sampling_seconds_per_scene": 0.6404876601696015
+  },
+  "B3": {
+    "mirror_scenes": 104,
+    "collision_rate": 0.11598557692307693,
+    "collision_rate_95ci": [
+      0.0655048076923077,
+      0.1736778846153846
+    ],
+    "collision_rate_floor_contact": 0.07386363636363637,
+    "collision_rate_raised": 0.16326530612244897,
+    "path_length_mirror": 4.629581604594194,
+    "free_scenes": 92,
+    "path_length_free": 4.439960815566998,
+    "wide_detour_rate_free": 0.38383152173913043,
+    "sampling_seconds_per_scene": 0.6684783971309662
+  },
+  "M1": {
+    "mirror_scenes": 104,
+    "collision_rate": 0.14423076923076922,
+    "collision_rate_95ci": [
+      0.08713942307692307,
+      0.20793269230769232
+    ],
+    "collision_rate_floor_contact": 0.08636363636363636,
+    "collision_rate_raised": 0.20918367346938777,
+    "path_length_mirror": 4.499492560017284,
+    "free_scenes": 92,
+    "path_length_free": 4.442585972278689,
+    "wide_detour_rate_free": 0.3858695652173913,
+    "sampling_seconds_per_scene": 0.9053057432174683
+  },
+  "M2": {
+    "mirror_scenes": 104,
+    "collision_rate": 0.10576923076923077,
+    "collision_rate_95ci": [
+      0.05709134615384615,
+      0.16105769230769232
+    ],
+    "collision_rate_floor_contact": 0.053409090909090906,
+    "collision_rate_raised": 0.16454081632653061,
+    "path_length_mirror": 4.6184943523325295,
+    "free_scenes": 92,
+    "path_length_free": 4.442587846448329,
+    "wide_detour_rate_free": 0.3858695652173913,
+    "sampling_seconds_per_scene": 0.9047651386260986
+  },
+  "M2zs": {
+    "mirror_scenes": 104,
+    "collision_rate": 0.1658653846153846,
+    "collision_rate_95ci": [
+      0.1063701923076923,
+      0.23140024038461524
+    ],
+    "collision_rate_floor_contact": 0.13863636363636364,
+    "collision_rate_raised": 0.19642857142857142,
+    "path_length_mirror": 4.434099923281677,
+    "free_scenes": 92,
+    "path_length_free": 4.348586731700192,
+    "wide_detour_rate_free": 0.26766304347826086,
+    "sampling_seconds_per_scene": 3.0525967621803285
+  }
+}
