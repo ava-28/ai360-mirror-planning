@@ -100,6 +100,24 @@ python -m experiments.collect_planning  # matched summary tables and figures
 python -m experiments.paired_stats      # paired scene-clustered bootstrap statistics
 ```
 
+## Figures
+
+**Detector predictions (E1, test scenes).** RGB input, ground-truth mask, zero-shot ADE20K baseline and the three
+fine-tuned SegFormer seeds, with per-image IoU. The last two rows are mirror-free scenes.
+
+<img src="results/E1/figures/qualitative_test.png" alt="E1 qualitative detector predictions" width="700">
+
+**Calibration (E1, test).** Reliability diagrams for pixel- and column-level probabilities, before and after
+temperature scaling; the dashed line is perfect calibration.
+
+<img src="results/E1/figures/reliability_test.png" alt="E1 reliability diagrams" width="700">
+
+**Planning with an oracle mask (E2).** 16 sampled paths per scene from start (green) to goal (red star) with no
+perception (B1), with the exact mirror position (B0), and with guidance from the ground-truth mask (B2). Grey: B2 occupancy map from the ground-truth mask; black:
+true mirror; red: paths that collide.
+
+<img src="results/E2_oracle/figures/examples.png" alt="E2 oracle planning examples" width="600">
+
 ## Current status (in progress)
 
 Numbers below are copied from files in `results/`; nothing here is a final result.
