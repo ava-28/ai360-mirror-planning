@@ -3,161 +3,143 @@
 **Course:** AI 360 (Deep Learning), University of British Columbia
 **Author:** Ava Ahmadi (individual project)
 **Instructors:** Prof. Leonid Sigal, Prof. Evan Shelhamer
-**Repository:** private, owner access only
+**Status:** 🚧 **in progress**: course project, not final. Results below are preliminary.
 
-Source of truth: the submitted proposal, "Calibrated Mirror Perception as Guidance for Diffusion Path Planning" (see `admin/proposals/README.md`).
+## Summary
 
-## Research objective
+This project steers a score-based diffusion path planner with the per-pixel probabilities of a fine-tuned SegFormer
+mirror detector, instead of a thresholded mask. Mirrors are a known failure case for robot perception: an RGB camera
+sees the reflected scene, so a mirror can look like free space. Here the detector's mirror probabilities are projected
+onto the floor and enter the reverse-time sampler as a collision-avoidance guidance term. The study tests how detector
+calibration (ECE, temperature scaling), guidance strength and the number of sampler steps affect collision rate and
+path length, on 5,500 rendered MuJoCo scenes (4,000 train / 500 val / 1,000 test) plus a 200-scene held-out split.
+A separate 10,000-scene confirmatory set exists and is not yet released.
 
-Mirrors are a known failure case for robot perception: an RGB camera sees the reflected scene, so a mirror can look like free space. The usual pipeline thresholds a mirror mask and treats it as a hard obstacle, discarding the detector's uncertainty. This project studies what happens when a segmentation network's per-pixel mirror probabilities, projected onto the floor as an occupancy map, enter a diffusion planner directly as a chance-of-collision guidance term, and why that requires **calibrated** probabilities.
+Source of truth for the plan: the submitted proposal, "Calibrated Mirror Perception as Guidance for Diffusion Path
+Planning" (see `admin/proposals/README.md`).
 
-**Research question (proposal).** When perception enters a diffusion planner as a log-probability of safety, how do detector calibration, guidance scale, and sampler discretization jointly determine collision rate and path efficiency, and does this beat hard thresholding at matched compute?
+**Research question (proposal).** When perception enters a diffusion planner as a log-probability of safety, how do
+detector calibration, guidance scale and sampler discretization jointly determine collision rate and path efficiency,
+and does this beat hard thresholding at matched compute?
 
 **Hypotheses (proposal).**
-
-- H1: Where the detector is uncertain, probability-based (log-survival) guidance gives a better collision-rate versus path-length trade-off than a thresholded mask.
-- H2: Overconfident probabilities cause unnecessary detours and underconfident ones cause collisions; calibrated probabilities minimize collisions at fixed path length.
+- H1: Where the detector is uncertain, probability-based (log-survival) guidance gives a better collision-rate versus
+  path-length trade-off than a thresholded mask.
+- H2: Overconfident probabilities cause unnecessary detours and underconfident ones cause collisions; calibrated
+  probabilities minimize collisions at fixed path length.
 - H3: The best guidance scale depends on the sampler; few-step samplers degrade first.
 
-## Scope
+**Scope.** Simulation only (MuJoCo), RGB only, fixed elevated camera.
 
-Simulation only (MuJoCo), RGB only, fixed camera, about four weeks. The trajectory sampler is reused from the MATH 448 project (oracle obstacle positions); all perception, calibration, geometry, and uncertainty-guidance work is new to this course.
-
-## Three perception-to-planning methods
-
-These are the conceptual levels of the study. They are documented here only; none is implemented or mathematically developed.
-
-| Method | Name | Description | Status |
-|---|---|---|---|
-| 1 | Deterministic perception | Thresholded mirror detection; deterministic obstacle representation. Corresponds to the proposal's hard-threshold baseline. | Core (baseline) |
-| 2 | Pixel-level uncertainty | Calibrated per-pixel mirror probabilities projected to an occupancy map; probability-based guidance. Corresponds to the proposal's soft-cost and log-survival methods. | Core (main study) |
-| 3 | Object-level geometric uncertainty | Probability distributions over plausible mirror geometries; structured uncertainty guidance. | **Optional future research extension.** Not an established novel contribution and not a course deliverable. |
-
-Code and notes for each method live in `guidance/method_1_deterministic/`, `guidance/method_2_pixel_uncertainty/`, and `guidance/method_3_object_uncertainty/`. Method 3 planning lives in `research_extension/object_level_uncertainty/`.
-
-## Intended methodology (per the proposal; not yet carried out)
-
-1. **Data (D1):** rendered MuJoCo mirror scenes from a fixed elevated RGB camera, with ground-truth masks from segmentation rendering; mirror absent in half the scenes; splits by scene seed. Fallback if MuJoCo reflections are inadequate: composite the mirror region from a reflected camera.
-2. **Trajectory prior (D2):** analytic Gaussian-mixture trajectory prior, sampled with the MATH 448 sampler (no planner is trained).
-3. **Perception:** SegFormer-B0 pretrained on ADE20K, fine-tuned as a binary mirror segmenter; the zero-shot ADE20K "mirror" class as a baseline.
-4. **Calibration:** temperature scaling fitted on validation data; temperature also varied deliberately to create over- and underconfident maps.
-5. **Geometry:** projection of mirror probabilities to a floor-plane occupancy map.
-6. **Guidance:** perception-dependent guidance of the reverse-time sampler (Methods 1 and 2), with an importance-sampled exact reference to separate sampler error from perception error.
-7. **Evaluation:** paired comparisons on shared test scenes and seeds; perception metrics (IoU, calibration metrics) and planning metrics (collision rate, success rate, path length, clearance, compute).
-8. **Optional (D3):** real-photo mirror datasets to check calibration of the fine-tuned detector.
-
-## Experiments (proposal)
-
-| Folder | Experiment |
-|---|---|
-| `experiments/E1_detector/` | Perception quality and calibration |
-| `experiments/E2_baselines/` | Main comparison of methods and baselines |
-| `experiments/E3_guidance/` | Guidance-scale sweep (H1) |
-| `experiments/E4_calibration/` | Temperature sweep (H2) |
-| `experiments/E5_sampling/` | Sampler and step-count sweep (H3) |
-| `experiments/robustness/` | Robustness slice (partial views or decoys) |
-
-## Current progress (as of 2026-11-27)
-
-- [x] Proposal submitted; topic discussed with and permitted by Prof. Sigal.
-- [ ] Synthetic mirror rendering test (next milestone).
-- [ ] Scene generator and dataset.
-- [ ] Detector fine-tuning and calibration.
-- [ ] Projection and guidance.
-- [ ] Experiments E1 to E5, robustness.
-- [ ] First report, final report, presentation.
-
-No implementation, simulation, or experiment is recorded as complete.
-
-## Milestones (from the proposal)
-
-| Date (2026) | Milestone | Done |
-|---|---|---|
-| Nov 24 (week of) | Initial environment and mirror rendering milestone | [ ] |
-| Dec 1 (week of) | Detector fine-tuning, calibration, and integration milestones | [ ] |
-| Dec 7 | First report | [ ] |
-| Dec 8 (week of) | Calibration and sampler experiments | [ ] |
-| Dec 15 (week of) | Robustness experiments and final revisions | [ ] |
-| Dec 20 | Final report and presentation | [ ] |
-
-Proposal checkpoints: if MuJoCo reflections are unusable by Nov 26, use the reflected-camera composite; if the full pipeline is not running by Dec 4, the first report covers E1 with the oracle-mask pipeline.
-
-## Deliverables
-
-- First report (Dec 7), final report (by Dec 20), presentation (Dec 20).
-- One tested repository containing data generator, detector and calibration, projection, guidance terms, and experiments.
-
-## Directory structure
+## Repository structure
 
 ```text
 AI360/
-├── README.md, PROJECT_GUIDELINES.md, JOURNAL.md, .gitignore
-├── admin/               proposals/ (originals Git-ignored), deadlines/, meeting_notes/
-├── literature/          papers/ (Git-ignored), reading_notes/, bibliography/
-├── theory/              perception, calibration, uncertainty, geometry, conditional_guidance
-├── environment/         mujoco/, scenes/, assets/, mirrors/, rendering/, camera/
-├── data/                raw/, processed/, rgb/, masks/ (Git-ignored); metadata/, splits/ (tracked)
-├── perception/          models/, training/, inference/, evaluation/
-├── calibration/         temperature_scaling/, metrics/, reliability/
-├── geometry/            projection/, occupancy/, mirror_representation/
-├── guidance/            method_1_deterministic/, method_2_pixel_uncertainty/, method_3_object_uncertainty/
-├── planning/integration/  connection to the MATH 448 sampler
-├── notebooks/
-├── experiments/         E1 to E5, robustness; INDEX.md
-├── configs/, checkpoints/ (Git-ignored), tests/, scripts/
-├── results/             figures/, tables/, summaries/, runs/, logs/
-├── reports/             first_report/, final_report/, presentation/
-└── research_extension/  literature_gaps/, object_level_uncertainty/, mathematical_questions/, publication_planning/
+├── README.md, JOURNAL.md, PROJECT_GUIDELINES.md, requirements.txt
+├── environment/         MuJoCo scene generator (scenes/), rendering/, dependency locks (planning/, analysis/)
+├── data/                metadata/ and splits/ (tracked); rendered images and masks are Git-ignored
+├── perception/          SegFormer model, dataset, corruptions, training, inference, evaluation
+├── calibration/         temperature scaling, calibration metrics (ECE, NLL, Brier)
+├── geometry/            camera model and floor projection of mirror probabilities
+├── guidance/            method_2_pixel_uncertainty/ (log-survival guidance); methods 1 and 3 are placeholders
+├── trajectory_planner/  diffusion trajectory planner (Gaussian-mixture prior, VP-SDE, reverse sampler), own tests
+├── planning/integration/  guided reverse sampler connecting perception to the planner
+├── experiments/         E1 detector, E2 baselines, E3-E5 sweeps, projection, U1 and held-out evaluation code
+├── scripts/             entry points: dataset validation, overnight E1 / planning runs, Colab packing
+├── tests/               calibration and projection tests
+├── notebooks/           E1_segformer_colab.ipynb (alternative to local MPS training)
+├── configs/             dataset configuration
+├── results/             E1-E5 summary tables and figures; paired statistics in tables/
+├── admin/, literature/, theory/, research_extension/   proposal notes, reading notes, theory notes, future work
+└── checkpoints/         Git-ignored (model weights are not committed)
 ```
 
-## Dependencies (planned, not installed)
+Not committed: rendered images, masks, model checkpoints, virtual environments, per-scene bulk run outputs, and results
+that will be released once the project is final.
 
-Separate virtual environment local to this repository (`.venv/`, Git-ignored), never shared with MATH 448: PyTorch (with MPS on Apple silicon), a SegFormer implementation with pretrained ADE20K weights, MuJoCo, NumPy, SciPy, Matplotlib, Jupyter, plus the MATH 448 diffusion package (below). Versions are chosen and verified at setup time, then recorded.
+## Setup
 
-### Future environment setup
+Python **3.12.0** (CPython), tested on macOS (Apple silicon, PyTorch MPS for detector training).
 
 ```bash
-cd AI360
-python3 --version
-python3 -m venv .venv
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+Two exact `pip freeze` locks are kept:
+
+| environment | lock | used for |
+|---|---|---|
+| planning / detector (`.venv`) | `environment/planning/requirements-planning.lock.txt` (= `requirements.txt`) | rendering, detector, calibration, planning; numpy 2.5.5, torch 2.15.0, transformers 5.26.0, mujoco 4.0.1 |
+| statistical analysis (`.venv-analysis`) | `environment/analysis/requirements-analysis.lock.txt` | paired statistics and analysis; numpy 2.2.6, scipy 1.18.1, pandas 2.3.3 |
+
+```bash
+python3.12 -m venv .venv-analysis
+.venv-analysis/bin/pip install -r environment/analysis/requirements-analysis.lock.txt
+```
+
+**Data.** Scenes are regenerated from `configs/dataset_v1.json` and their seeds with
+`environment/scenes/generate_dataset.py`. The metadata and split files in `data/` are tracked, so a regenerated dataset
+can be checked against them. The 10,000-scene confirmatory metadata (`data/metadata/confirm.jsonl`, not committed) is
+regenerated the same way from its own configuration and seeds; a regenerated copy must have SHA-256
+`8911af11993d2fa36f614fb12a9cc0de2d2fd444ea053af6ee7b3865faf3f26f`.
+
+## Running
+
+```bash
 source .venv/bin/activate
-python -m pip install --upgrade pip
-# install the packages actually needed, then record exact versions:
-python -m pip freeze > requirements-lock.txt
-python -c "import torch; print(torch.backends.mps.is_available())"   # MPS check
+# tests
+python tests/test_calibration.py && python tests/test_projection_guidance.py && python tests/test_projection_support.py
+python -m trajectory_planner.tests.run_tests
+python scripts/validate_dataset.py
+
+# training and evaluation
+bash scripts/overnight_e1.sh            # E1: zero-shot baseline, fine-tuning (3 seeds), temperature scaling, evaluation (MPS)
+bash scripts/overnight_planning.sh      # E2-E5 planning runs (CPU)
+python -m experiments.collect_planning  # matched summary tables and figures
+python -m experiments.paired_stats      # paired scene-clustered bootstrap statistics
 ```
 
-Google Colab is optional, for detector fine-tuning only. If used, record the GPU type and package versions in each run's metadata, and keep datasets and checkpoints out of Git.
+## Current status (in progress)
 
-## Dependency on MATH 448
+Numbers below are copied from files in `results/`; nothing here is a final result.
 
-AI 360 reuses the diffusion sampler written jointly by Ava Ahmadi and Kaitlyn Hao in MATH 448. Rules:
+- [x] **Dataset v1** rendered in MuJoCo: 4,000 / 500 / 1,000 / 200 scenes with disjoint seed ranges
+  (`data/splits/`, `scripts/validate_dataset.py`).
+- [x] **Trajectory planner** (`trajectory_planner/`): exact Gaussian-mixture score, VP-SDE, reverse
+  Euler-Maruyama, with tests.
+- [x] **E1 detector** (`results/E1/e1_table.md`): SegFormer-B0 (ADE20K) fine-tuned, 3 seeds. Test IoU 0.9575-0.9596
+  across seeds (held-out split 0.9562-0.9584); image AUROC 1.0. Zero-shot ADE20K "mirror" class: IoU 0.0003, AUROC
+  0.756. Temperatures fitted on validation: 0.811-0.852 (fine-tuned), 2.601 (zero-shot). Pixel ECE after temperature
+  scaling 0.0003 (fine-tuned) and 0.0135 (zero-shot) on test.
+- [x] **E2-E5 planning** (detector seed 0, 16 trajectories per scene; `results/E2_main`, `E3_guidance`,
+  `E4_temperature`, `E5_sampling`). E2 main (`results/E2_main/table.md`): collision rate 0.318 with no perception (B1)
+  and 0.106 with probability guidance (M2). Paired, scene-clustered bootstrap (`results/tables/paired_E2.md`,
+  unadjusted for multiple comparisons): M2 − B1 = −21.2 pp [−26.1, −16.5]; M2 versus the thresholded-mask baselines
+  B2 and B3 is not distinguishable.
+- [x] Corrected floor projection with temperature-independent support (`geometry/projection/floor_projection.py`,
+  `tests/test_projection_support.py`).
+- [ ] Controlled planning experiments under detector uncertainty and confirmatory evaluation: in progress, not yet
+  released.
+- [ ] Final report and presentation (Dec 20).
 
-- MATH 448 never depends on AI 360.
-- AI 360 never copies MATH 448 code and never modifies `sys.path`.
-- AI 360-specific code (perception, calibration, projection, guidance terms) stays in this repository.
-- Reuse requires confirmation that both instructors permit it, and every report credits both MATH 448 collaborators.
+## Methodological notes
 
-### Intended future installation (only after the MATH 448 package exists)
+- **Retracted reading.** An earlier summary compared each sweep (first 100 test scenes) with E2 over 200 scenes and
+  suggested that temperatures other than the fitted one lower collisions. On matched scenes there is no such effect;
+  `experiments/collect_planning.py` now uses matched scenes and seeds.
+- **Projection.** The proposal's contact rule depends on the temperature. The corrected projection
+  (`supported_map`) decides which image columns count, and where they touch the floor, from the logits alone, so the
+  geometry is identical at every temperature and only the probability values change. The original functions are kept
+  and still reproduce E2-E5.
+- **Guidance cost.** sum_c w_c log(1 − p_c) is treated as a surrogate guidance cost, not an exact collision
+  probability: neighbouring floor cells describe the same event, so lambda = 1 has no Bayesian meaning. Guidance
+  strengths are compared through collision / path-length trade-offs.
+- **Limitations.** Raised mirrors violate the floor-contact assumption; planning used detector seed 0 only.
 
-Once MATH 448 contains an installable package (`diffusion_core`, with its own `pyproject.toml`), install it into **this** project's environment.
+## Relationship to MATH 448
 
-During development, an editable install from the sibling folder (relative path, no absolute paths):
-
-```bash
-cd AI360
-source .venv/bin/activate
-python -m pip install -e ../MATH448
-```
-
-For reproducible experiments, pin an exact tagged version instead, and record the MATH 448 commit in each run's metadata:
-
-```bash
-python -m pip install "git+https://github.com/<owner>/<math448-repo>.git@<tag>"
-```
-
-Before relying on it, agree with the MATH 448 collaborator on a stable interface and a tag (for example `planner-v1.0`). Integration code lives in `planning/integration/`.
-
-## Legacy material
-
-An earlier AI 360 project folder (noise-aware semantic calibration for diffusion inpainting, plus an educational interactive lab) sits next to this workspace in the same parent folder. It was left in place unchanged. Its `03_proposal/` folder holds the source of the submitted mirror proposal.
+AI 360 does not depend on the MATH 448 repository. The diffusion planner used here is an independent implementation
+inside this repository (`trajectory_planner/`; see its README for the relationship and the AI-use disclosure). Nothing
+here imports, copies, links or modifies MATH 448 code. The proposal describes the sampler as reused from the MATH 448
+group project; AI 360 uses its own implementation and credits that project where its ideas are referenced.
