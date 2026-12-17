@@ -1,0 +1,465 @@
+{
+ "checks_vs_frozen": {
+  "B1": {
+   "collision_here": 0.32725,
+   "collision_frozen": 0.32725,
+   "path_here": 4.521723081853119,
+   "path_frozen": 4.521723081853119
+  },
+  "B3A@0.5": {
+   "collision_here": 0.119,
+   "collision_frozen": 0.119,
+   "path_here": 4.759270533672131,
+   "path_frozen": 4.759270533672131
+  },
+  "M2A@0.5": {
+   "collision_here": 0.109046875,
+   "collision_frozen": 0.109046875,
+   "path_here": 4.725749233202729,
+   "path_frozen": 4.725749233202729
+  },
+  "B3D@0.05": {
+   "collision_here": 0.1343125,
+   "collision_frozen": 0.1343125,
+   "path_here": 4.758261228623758,
+   "path_frozen": 4.758261228623758
+  },
+  "M2D@0.05": {
+   "collision_here": 0.10571875,
+   "collision_frozen": 0.10571875,
+   "path_here": 4.7256960864032855,
+   "path_frozen": 4.7256960864032855
+  }
+ },
+ "methods": {
+  "B1": {
+   "collision": [
+    0.32725,
+    0.318280859375,
+    0.336109765625
+   ]
+  },
+  "B3A@0.5": {
+   "collision": [
+    0.119,
+    0.110780859375,
+    0.127546875
+   ],
+   "extra_path_cm": [
+    23.754745181901214,
+    22.14400260477531,
+    25.405638023359078
+   ]
+  },
+  "M2A@0.5": {
+   "collision": [
+    0.109046875,
+    0.101280859375,
+    0.117171875
+   ],
+   "extra_path_cm": [
+    20.402615134960968,
+    18.953647064184292,
+    21.88217391177042
+   ]
+  },
+  "B3D@0.05": {
+   "collision": [
+    0.1343125,
+    0.12524960937500002,
+    0.143625
+   ],
+   "extra_path_cm": [
+    23.653814677063966,
+    22.081916077047307,
+    25.22124277608142
+   ]
+  },
+  "M2D@0.05": {
+   "collision": [
+    0.10571875,
+    0.097953125,
+    0.113812890625
+   ],
+   "extra_path_cm": [
+    20.397300455016634,
+    18.918649297848955,
+    21.883387415810553
+   ]
+  }
+ },
+ "contrasts": {
+  "A  M2A \u2212 B3A": {
+   "mean": -0.009953125,
+   "ci95_bootstrap_whole_scene": [
+    -0.012671875,
+    -0.0074375
+   ],
+   "source": "frozen analysis",
+   "quantity": "collision difference, adverse imputation"
+  },
+  "H2  M2D \u2212 B3D": {
+   "mean": -0.02859375,
+   "ci95_bootstrap_whole_scene": [
+    -0.033734375,
+    -0.023687109375000005
+   ],
+   "source": "frozen analysis",
+   "quantity": "collision difference, adverse imputation"
+  },
+  "H3  interaction": {
+   "mean": 0.018640625,
+   "ci95_bootstrap_whole_scene": [
+    0.014249609375000001,
+    0.023125
+   ],
+   "source": "frozen analysis",
+   "quantity": "interaction I, adverse imputation"
+  },
+  "M2D \u2212 M2A": {
+   "mean": -0.003328125,
+   "ci95_bootstrap_whole_scene": [
+    -0.00475,
+    -0.00190625
+   ],
+   "source": "frozen analysis",
+   "quantity": "M2D@0.05 - M2A@0.5 collision, complete cases"
+  },
+  "B3D \u2212 B3A": {
+   "mean": 0.0153125,
+   "ci95_bootstrap_whole_scene": [
+    0.010796484374999998,
+    0.01984375
+   ],
+   "source": "frozen analysis",
+   "quantity": "B3D@0.05 - B3A@0.5 collision, complete cases"
+  },
+  "B  M2A \u2212 B3A, clipped \u00b15 m": {
+   "mean": -0.033521300469402444,
+   "ci95_bootstrap_whole_scene": [
+    -0.03945976988809041,
+    -0.027937524378651206
+   ],
+   "source": "frozen analysis",
+   "quantity": "clipped path difference (Part B estimand for H1), +-5.0 m, adverse imputation"
+  },
+  "M2D \u2212 B3D, clipped \u00b15 m": {
+   "mean": -0.032565142220473305,
+   "ci95_bootstrap_whole_scene": [
+    -0.040836359240303266,
+    -0.02415411149025267
+   ],
+   "source": "frozen analysis",
+   "quantity": "clipped path difference (Part B estimand for H1), +-5.0 m, adverse imputation"
+  }
+ },
+ "safety_efficiency": {
+  "B3A@0.5": {
+   "collision": [
+    0.119,
+    0.110780859375,
+    0.127546875
+   ],
+   "extra_path_cm": [
+    23.754745181901214,
+    22.14400260477531,
+    25.405638023359078
+   ]
+  },
+  "M2A@0.5": {
+   "collision": [
+    0.109046875,
+    0.101280859375,
+    0.117171875
+   ],
+   "extra_path_cm": [
+    20.402615134960968,
+    18.953647064184292,
+    21.88217391177042
+   ]
+  },
+  "B3D@0.05": {
+   "collision": [
+    0.1343125,
+    0.12524960937500002,
+    0.143625
+   ],
+   "extra_path_cm": [
+    23.653814677063966,
+    22.081916077047307,
+    25.22124277608142
+   ]
+  },
+  "M2D@0.05": {
+   "collision": [
+    0.10571875,
+    0.097953125,
+    0.113812890625
+   ],
+   "extra_path_cm": [
+    20.397300455016634,
+    18.918649297848955,
+    21.883387415810553
+   ]
+  }
+ },
+ "strata": {
+  "floor/B1": [
+   0.3287160773026316,
+   0.31743421052631576,
+   0.3404348273026316
+  ],
+  "floor/B3A@0.5": [
+   0.08126027960526316,
+   0.07185444078947369,
+   0.09120579769736842
+  ],
+  "floor/M2A@0.5": [
+   0.06871916118421052,
+   0.06026354337993421,
+   0.07773951480263158
+  ],
+  "floor/B3D@0.05": [
+   0.10092002467105263,
+   0.09022859272203948,
+   0.11220189144736842
+  ],
+  "floor/M2D@0.05": [
+   0.0668688322368421,
+   0.05838815789473684,
+   0.07573563425164473
+  ],
+  "raised/B1": [
+   0.32497608418367346,
+   0.3111049107142857,
+   0.3386080994897959
+  ],
+  "raised/B3A@0.5": [
+   0.17753507653061223,
+   0.1627461336096939,
+   0.19284119897959184
+  ],
+  "raised/M2A@0.5": [
+   0.17159598214285715,
+   0.15748465401785716,
+   0.18662308673469388
+  ],
+  "raised/B3D@0.05": [
+   0.18610491071428573,
+   0.17044005102040816,
+   0.20232780612244897
+  ],
+  "raised/M2D@0.05": [
+   0.16597576530612246,
+   0.15158641581632654,
+   0.18112244897959184
+  ]
+ },
+ "trajectories": [
+  {
+   "title": "Both guided methods succeed",
+   "scene": "confirm_040360",
+   "position": 172,
+   "hits": {
+    "B1": 16,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "Probability guidance better",
+   "scene": "confirm_043144",
+   "position": 1518,
+   "hits": {
+    "B1": 8,
+    "B3A@0.5": 16,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "Binary guidance better",
+   "scene": "confirm_045371",
+   "position": 2576,
+   "hits": {
+    "B1": 15,
+    "B3A@0.5": 1,
+    "M2A@0.5": 16
+   }
+  },
+  {
+   "title": "Raised mirror: both fail",
+   "scene": "confirm_041859",
+   "position": 898,
+   "hits": {
+    "B1": 9,
+    "B3A@0.5": 16,
+    "M2A@0.5": 16
+   }
+  }
+ ],
+ "gallery_random": [
+  {
+   "title": "",
+   "scene": "confirm_040789",
+   "position": 393,
+   "hits": {
+    "B1": 8,
+    "B3A@0.5": 2,
+    "M2A@0.5": 3
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_041366",
+   "position": 662,
+   "hits": {
+    "B1": 8,
+    "B3A@0.5": 4,
+    "M2A@0.5": 3
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_041469",
+   "position": 708,
+   "hits": {
+    "B1": 2,
+    "B3A@0.5": 2,
+    "M2A@0.5": 2
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_042472",
+   "position": 1192,
+   "hits": {
+    "B1": 16,
+    "B3A@0.5": 16,
+    "M2A@0.5": 16
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_045429",
+   "position": 2607,
+   "hits": {
+    "B1": 13,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_046021",
+   "position": 2911,
+   "hits": {
+    "B1": 6,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_047069",
+   "position": 3428,
+   "hits": {
+    "B1": 6,
+    "B3A@0.5": 2,
+    "M2A@0.5": 4
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_047937",
+   "position": 3866,
+   "hits": {
+    "B1": 8,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  }
+ ],
+ "gallery_successes": [
+  {
+   "title": "",
+   "scene": "confirm_040225",
+   "position": 114,
+   "hits": {
+    "B1": 11,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_040708",
+   "position": 361,
+   "hits": {
+    "B1": 15,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_041347",
+   "position": 650,
+   "hits": {
+    "B1": 9,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_042990",
+   "position": 1441,
+   "hits": {
+    "B1": 10,
+    "B3A@0.5": 5,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_043053",
+   "position": 1470,
+   "hits": {
+    "B1": 11,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_043749",
+   "position": 1797,
+   "hits": {
+    "B1": 8,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_045103",
+   "position": 2445,
+   "hits": {
+    "B1": 11,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  },
+  {
+   "title": "",
+   "scene": "confirm_046939",
+   "position": 3361,
+   "hits": {
+    "B1": 9,
+    "B3A@0.5": 0,
+    "M2A@0.5": 0
+   }
+  }
+ ],
+ "n_success_scenes": 765
+}

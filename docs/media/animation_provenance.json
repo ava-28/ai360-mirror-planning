@@ -1,0 +1,52 @@
+{
+ "scene": "confirm_040360",
+ "position": 172,
+ "selection_rule": "(disclosed in every caption): among floor-contact mirror scenes where both guided methods\n(B3A, M2A) have no colliding path, the one where unguided planning (B1) collides most; ties go to the lowest\nposition. This shows the guidance mechanism; it is not a typical scene.",
+ "methods": [
+  "B1",
+  "B3A@0.5",
+  "M2A@0.5"
+ ],
+ "steps": 500,
+ "samples": 16,
+ "frames": 140,
+ "distinct_recorded_states_shown": 95,
+ "static_states": [
+  0,
+  374,
+  467,
+  500
+ ],
+ "checks": {
+  "B1": {
+   "identical_to_unmodified_sampler_here": true,
+   "max_abs_deviation_from_stored_m": 0.0,
+   "median_per_path_max_deviation_m": 0.0,
+   "collisions_reproduced": 16,
+   "collisions_stored": 16,
+   "same_collision_flags": true,
+   "mean_path_reproduced_m": 4.529554502508756,
+   "mean_path_stored_m": 4.529554502508754
+  },
+  "B3A@0.5": {
+   "identical_to_unmodified_sampler_here": true,
+   "max_abs_deviation_from_stored_m": 0.10424327850341797,
+   "median_per_path_max_deviation_m": 0.013897493481636047,
+   "collisions_reproduced": 0,
+   "collisions_stored": 0,
+   "same_collision_flags": true,
+   "mean_path_reproduced_m": 5.771450248289025,
+   "mean_path_stored_m": 5.7750799444345695
+  },
+  "M2A@0.5": {
+   "identical_to_unmodified_sampler_here": true,
+   "max_abs_deviation_from_stored_m": 0.021152019500732422,
+   "median_per_path_max_deviation_m": 0.00474315881729126,
+   "collisions_reproduced": 0,
+   "collisions_stored": 0,
+   "same_collision_flags": true,
+   "mean_path_reproduced_m": 6.416898779244642,
+   "mean_path_stored_m": 6.415265582662437
+  }
+ }
+}
