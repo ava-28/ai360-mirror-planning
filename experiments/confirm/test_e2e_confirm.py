@@ -18,8 +18,15 @@ import pytest
 from PIL import Image
 
 from experiments.confirm import analyze, audit, core, launcher, prepare
+from experiments.confirm import private_artifacts
 
 REAL = Path(__file__).resolve().parents[2]
+# Private artifacts the synthetic fixture copies or links (see experiments/confirm/private_artifacts.py).
+PRIVATE = private_artifacts.check(["results/heldout_freeze/frozen.json",
+                                   "outputs/heldout_seed0/noise_0.05/test_logits.npy",
+                                   "outputs/heldout_seed0/noise_0.05/test_ids.txt"],
+                                  "this end-to-end test")
+needs_private = pytest.mark.skipif(PRIVATE.skip, reason=PRIVATE.reason)
 N_MIRROR, N_FREE = 3, 1
 CHECKPOINT = "checkpoints/segformer_seed0/best"
 
@@ -164,6 +171,7 @@ def clone(pipeline, tmp_path):
 
 
 # ---------------------------------------------------------------- the happy path, failures, descriptives, restart
+@needs_private
 def test_end_to_end_confirm_path(pipeline):
     aud, res = pipeline["aud"], pipeline["res"]
     assert aud["passed"], aud["errors"]
@@ -186,6 +194,7 @@ def test_end_to_end_confirm_path(pipeline):
     assert json.loads((dest / "repro.json").read_text())["audit_binding"]["mode"] == "confirm"
 
 
+@needs_private
 def test_restart_plans_nothing_and_keeps_records(pipeline):
     p = pipeline
     before = {f.name: f.read_bytes() for f in (p["out"] / "scenes").iterdir()}
@@ -194,6 +203,7 @@ def test_restart_plans_nothing_and_keeps_records(pipeline):
     assert {f.name: f.read_bytes() for f in (p["out"] / "scenes").iterdir()} == before   # failure not replanned
 
 
+@needs_private
 def test_concurrent_launch_is_refused(pipeline):
     p = pipeline
     with at(p["root"]):
@@ -205,6 +215,7 @@ def test_concurrent_launch_is_refused(pipeline):
             lock.close()
 
 
+@needs_private
 def test_analysis_is_run_once(pipeline):
     with at(pipeline["root"]), pytest.raises(FileExistsError):
         analyze.run_all(pipeline["out"], "audit.json", "confirm", dict(analyze.DEFAULT, n_boot=10),
@@ -212,6 +223,7 @@ def test_analysis_is_run_once(pipeline):
 
 
 # ---------------------------------------------------------------- finding 2: audit binding
+@needs_private
 def test_renamed_benchmark_audit_is_rejected(pipeline, tmp_path):
     # review 5 counterexample: a self-consistent benchmark output with its passed audit renamed audit.json
     bench = REAL / "outputs/phase3_benchmark/w4_s24_review4"
@@ -229,6 +241,7 @@ def test_renamed_benchmark_audit_is_rejected(pipeline, tmp_path):
         analyze.load_audited(planning, "audit.json", "confirm")
 
 
+@needs_private
 def test_audit_from_another_freeze_or_with_later_changes_is_rejected(pipeline, tmp_path):
     root = clone(pipeline, tmp_path)
     planning = root / "results/confirm/planning"
@@ -251,6 +264,7 @@ def test_audit_from_another_freeze_or_with_later_changes_is_rejected(pipeline, t
             analyze.load_audited(planning, "audit.json", "confirm")
 
 
+@needs_private
 def test_failed_audit_blocks_analysis(pipeline, tmp_path):
     root = clone(pipeline, tmp_path)
     planning = root / "results/confirm/planning"
@@ -267,6 +281,7 @@ def test_failed_audit_blocks_analysis(pipeline, tmp_path):
             analyze.load_audited(planning, "audit.json", "confirm")
 
 
+@needs_private
 def test_tampered_frozen_inputs_stop_launcher_and_audit(pipeline, tmp_path):
     root = clone(pipeline, tmp_path)
     meta = root / "data/metadata/confirm.jsonl"
@@ -279,6 +294,7 @@ def test_tampered_frozen_inputs_stop_launcher_and_audit(pipeline, tmp_path):
 
 
 # ---------------------------------------------------------------- finding 3: selection validation
+@needs_private
 def test_selection_is_recomputed_and_validated(tmp_path):
     root = make_root(tmp_path / "r")
     with at(root):
@@ -317,6 +333,7 @@ def test_insufficient_candidate_population_stops_without_extension():
 
 
 # ---------------------------------------------------------------- findings 1 and 4: detector provenance and integrity
+@needs_private
 def test_modified_image_after_inputs_freeze_is_refused(tmp_path):
     root, lookup = build_until_inputs(tmp_path / "r")
     scenes = (root / "results/confirm_freeze/scenes.txt").read_text().split()
@@ -328,6 +345,7 @@ def test_modified_image_after_inputs_freeze_is_refused(tmp_path):
         prepare.cmd_logits(None, infer=fake_infer(lookup), env=ENV)
 
 
+@needs_private
 def test_modified_model_config_is_refused(tmp_path):
     root, lookup = build_until_inputs(tmp_path / "r")
     cfgf = root / CHECKPOINT / "config.json"
@@ -336,6 +354,7 @@ def test_modified_model_config_is_refused(tmp_path):
         prepare.cmd_logits(None, infer=fake_infer(lookup), env=ENV)
 
 
+@needs_private
 def test_modified_model_config_before_inputs_freeze_is_refused(tmp_path):
     root = make_root(tmp_path / "r")
     with at(root):
@@ -348,6 +367,7 @@ def test_modified_model_config_before_inputs_freeze_is_refused(tmp_path):
             prepare.cmd_freeze_inputs(None)
 
 
+@needs_private
 def test_concurrent_detector_preparation_is_refused(tmp_path):
     root, lookup = build_until_inputs(tmp_path / "r")
     with at(root):
@@ -356,6 +376,7 @@ def test_concurrent_detector_preparation_is_refused(tmp_path):
                 prepare.cmd_logits(None, infer=fake_infer(lookup), env=ENV)
 
 
+@needs_private
 def test_interrupted_finalisation_resumes_safely(tmp_path):
     root, lookup = build_until_inputs(tmp_path / "r")
     with at(root):
@@ -374,6 +395,7 @@ def test_interrupted_finalisation_resumes_safely(tmp_path):
         launcher.verify_freeze_chain(root)                                             # chain complete
 
 
+@needs_private
 def test_resumption_with_another_environment_or_corrupted_final_is_refused(tmp_path):
     root, lookup = build_until_inputs(tmp_path / "r")
     with at(root):
@@ -390,6 +412,7 @@ def test_resumption_with_another_environment_or_corrupted_final_is_refused(tmp_p
             prepare.cmd_logits(None, infer=fake_infer(lookup), env=ENV)
 
 
+@needs_private
 def test_logit_rows_follow_the_scene_list_and_noise_seeds_follow_the_split(tmp_path):
     root, lookup = build_until_inputs(tmp_path / "r")
     seen = []
@@ -411,6 +434,7 @@ def test_logit_rows_follow_the_scene_list_and_noise_seeds_follow_the_split(tmp_p
 
 
 # ---------------------------------------------------------------- review 6, blocker 1: audit population fields
+@needs_private
 def test_audit_population_fields_cannot_change_the_analysed_population(pipeline, tmp_path):
     """Only the audit's population fields are edited; binding, manifest, record set and record hashes stay valid."""
     root = clone(pipeline, tmp_path)
@@ -454,6 +478,7 @@ def test_population_lists_must_partition_the_frozen_positions():
         audit.check_population_lists(good, pos, 2, 2)
 
 
+@needs_private
 def test_analysis_population_is_the_frozen_one(pipeline):
     res, d = pipeline["res"], pipeline["res"]["descriptives"]
     assert res["n_scenes"] == N_MIRROR and d["mirror_free"]["n"] == N_FREE
@@ -466,6 +491,7 @@ def _first_eligible_index(root):
     return next(k for k, r in enumerate(rows) if r["mirror"] is not None and not core.goal_blocked(r))
 
 
+@needs_private
 def test_missing_candidate_seeds_are_refused(tmp_path):
     root = make_root(tmp_path / "r")
     with at(root):
@@ -498,6 +524,7 @@ def test_missing_candidate_seeds_are_refused(tmp_path):
         assert scenes[0] == ids[k]                                         # the true first eligible seed
 
 
+@needs_private
 def test_complete_population_is_rechecked_at_inputs_freeze(tmp_path):
     root = make_root(tmp_path / "r")
     with at(root):
@@ -523,6 +550,7 @@ def _crash_on_call(lookup, n, log):
     return infer
 
 
+@needs_private
 def test_detector_inference_resumes_across_batches(tmp_path, monkeypatch):
     monkeypatch.setattr(prepare, "BATCH", 2)                               # 4 scenes -> 2 batches
     root, lookup = build_until_inputs(tmp_path / "r")
@@ -547,6 +575,7 @@ def test_detector_inference_resumes_across_batches(tmp_path, monkeypatch):
         launcher.verify_freeze_chain(root)
 
 
+@needs_private
 def test_resumption_across_batches_refuses_other_environment_or_altered_batch(tmp_path, monkeypatch):
     monkeypatch.setattr(prepare, "BATCH", 2)
     root, lookup = build_until_inputs(tmp_path / "r")

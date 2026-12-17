@@ -1,0 +1,10 @@
+# Minimal dependencies for the public, CPU-only test suite (python -m pytest).
+# No torch, transformers or mujoco: none of the public tests imports them.
+# Full research environments: requirements.txt (planning, rendering, detector) and
+# environment/analysis/requirements-analysis.lock.txt (statistics).
+numpy>=2.0,<3
+scipy>=1.13,<2
+pandas>=2.2,<3
+pillow>=10
+matplotlib>=3.8
+pytest>=8

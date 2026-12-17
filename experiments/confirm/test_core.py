@@ -7,7 +7,14 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.confirm import core
+from experiments.confirm.private_artifacts import skip_module_if_public
+
+skip_module_if_public(["results/heldout_freeze/frozen.json", "results/heldout_freeze/scenes.txt",
+                       "results/heldout/runs", "outputs/heldout_seed0/noise_0.05/test_logits.npy",
+                       "outputs/heldout_seed0/noise_0.05/test_ids.txt"],
+                      "experiments/confirm/test_core.py")
+
+from experiments.confirm import core  # noqa: E402
 
 RUNS = Path("results/heldout/runs")
 FROZEN = json.loads(Path("results/heldout_freeze/frozen.json").read_text())
