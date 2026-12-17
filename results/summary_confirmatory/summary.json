@@ -1,5 +1,6 @@
 {
- "source": "Recomputed from the private per-trajectory output (results/confirm/analysis/per_trajectory.csv.gz, sha256 c52c1a7a2cbfce2967837c0dcffb93581f53fb2bdf4a2310291b143bc58ebc04); test decisions copied from the frozen analysis (analysis.json, sha256 e24ce3441b24ccd079fb01a215718aa4a0a277198db17f14f5dffdfd179547c8).",
+ "source": "Values copied from the frozen confirmatory analysis (results/confirm/analysis/analysis.json, sha256 e24ce3441b24ccd079fb01a215718aa4a0a277198db17f14f5dffdfd179547c8; private). Rates and paired means were also recomputed independently from the per-scene NPZ records and match.",
+ "units": "collision quantities are proportions; path quantities are metres",
  "design": {
   "n_mirror_scenes": 4000,
   "n_mirror_free_controls": 200,
@@ -8,98 +9,252 @@
   "corruption": "noise_0.05",
   "lambda": 1.0,
   "temperature": 0.811215776211417,
-  "steps": 500,
+  "sampler_steps": 500,
   "paths_per_scene": 16,
   "detector": "SegFormer-B0 fine-tuned, seed 0",
-  "failed_runs": 0
- },
- "collision_rate_percent": {
-  "B1": 32.725,
-  "B3A@0.5": 11.9,
-  "B3D@0.05": 13.431,
-  "M2A@0.5": 10.905,
-  "M2D@0.05": 10.572
- },
- "mean_path_m": {
-  "B1": 4.5217,
-  "B3A@0.5": 4.7593,
-  "B3D@0.05": 4.7583,
-  "M2A@0.5": 4.7257,
-  "M2D@0.05": 4.7257
- },
- "contrasts_bootstrap_note": "95% whole-scene bootstrap, 20,000 resamples, descriptive, not multiplicity-adjusted",
- "contrasts": {
-  "A_collision_pp_M2A_minus_B3A": {
-   "estimate": -0.995,
-   "ci95": [
-    -1.26,
-    -0.74
-   ]
-  },
-  "A_relative_percent": -8.36,
-  "B_clipped_path_cm_M2A_minus_B3A": {
-   "estimate": -3.352,
-   "ci95": [
-    -3.95,
-    -2.78
-   ]
-  },
-  "H2_collision_pp_M2D_minus_B3D": {
-   "estimate": -2.859,
-   "ci95": [
-    -3.37,
-    -2.36
-   ]
-  },
-  "H3_interaction_pp": {
-   "estimate": 1.864,
-   "ci95": [
-    1.42,
-    2.33
-   ]
+  "failed_runs": 0,
+  "bootstrap": {
+   "n_boot": 10000,
+   "seed": 20270101,
+   "type": "whole-scene, descriptive, not multiplicity-adjusted"
   }
  },
- "mirror_free_controls": {
-  "collision_rate_percent": 0.0,
-  "max_abs_path_diff_vs_B1_m": 0.0
+ "methods": {
+  "B1": {
+   "collision_rate": 0.32725,
+   "mean_path_m": 4.521723081853119,
+   "guidance_active_rate": 0.0
+  },
+  "M2A@0.5": {
+   "collision_rate": 0.109046875,
+   "mean_path_m": 4.725749233202729,
+   "guidance_active_rate": 0.97125
+  },
+  "B3A@0.5": {
+   "collision_rate": 0.119,
+   "mean_path_m": 4.759270533672131,
+   "guidance_active_rate": 0.97125
+  },
+  "M2D@0.05": {
+   "collision_rate": 0.10571875,
+   "mean_path_m": 4.7256960864032855,
+   "guidance_active_rate": 0.976
+  },
+  "B3D@0.05": {
+   "collision_rate": 0.1343125,
+   "mean_path_m": 4.758261228623758,
+   "guidance_active_rate": 0.976
+  }
+ },
+ "contrasts": {
+  "A_collision_M2A_minus_B3A": {
+   "quantity": "collision difference, adverse imputation",
+   "mean": -0.009953125,
+   "ci95_bootstrap_whole_scene": [
+    -0.012671875,
+    -0.0074375
+   ],
+   "ci95_t": [
+    -0.012572868875277733,
+    -0.007333381124722268
+   ],
+   "frac_zero": 0.94975,
+   "unit": "proportion (collision) or metres (path); multiply by 100 for pp or cm"
+  },
+  "B_clipped_path_M2A_minus_B3A": {
+   "quantity": "clipped path difference (Part B estimand for H1), +-5.0 m, adverse imputation",
+   "mean": -0.033521300469402444,
+   "ci95_bootstrap_whole_scene": [
+    -0.03945976988809041,
+    -0.027937524378651206
+   ],
+   "ci95_t": [
+    -0.039296016424184434,
+    -0.02774658451462045
+   ],
+   "frac_zero": 0.18275,
+   "unit": "proportion (collision) or metres (path); multiply by 100 for pp or cm"
+  },
+  "H1_ordinary_path_M2A_minus_B3A": {
+   "quantity": "ordinary (unclipped) path difference, complete cases; descriptive only: no inferential claim about the ordinary mean",
+   "mean": -0.033521300469402444,
+   "ci95_bootstrap_whole_scene": [
+    -0.0394811354131076,
+    -0.027844070660237936
+   ],
+   "ci95_t": [
+    -0.039296016424184434,
+    -0.02774658451462045
+   ],
+   "frac_zero": 0.18275,
+   "unit": "proportion (collision) or metres (path); multiply by 100 for pp or cm"
+  },
+  "H2_collision_M2D_minus_B3D": {
+   "quantity": "collision difference, adverse imputation",
+   "mean": -0.02859375,
+   "ci95_bootstrap_whole_scene": [
+    -0.033734375,
+    -0.023687109375000005
+   ],
+   "ci95_t": [
+    -0.033626778277943775,
+    -0.02356072172205623
+   ],
+   "frac_zero": 0.888,
+   "unit": "proportion (collision) or metres (path); multiply by 100 for pp or cm"
+  },
+  "H2_clipped_path_M2D_minus_B3D": {
+   "quantity": "clipped path difference (Part B estimand for H1), +-5.0 m, adverse imputation",
+   "mean": -0.032565142220473305,
+   "ci95_bootstrap_whole_scene": [
+    -0.040836359240303266,
+    -0.02415411149025267
+   ],
+   "ci95_t": [
+    -0.040796284517737647,
+    -0.024333999923208963
+   ],
+   "frac_zero": 0.12275,
+   "unit": "proportion (collision) or metres (path); multiply by 100 for pp or cm"
+  },
+  "H3_interaction": {
+   "quantity": "interaction I, adverse imputation",
+   "mean": 0.018640625,
+   "ci95_bootstrap_whole_scene": [
+    0.014249609375000001,
+    0.023125
+   ],
+   "ci95_t": [
+    0.014116923354459937,
+    0.023164326645540065
+   ],
+   "frac_zero": 0.88525,
+   "unit": "proportion (collision) or metres (path); multiply by 100 for pp or cm"
+  },
+  "M2D_minus_M2A_collision": {
+   "quantity": "M2D@0.05 - M2A@0.5 collision, complete cases",
+   "mean": -0.003328125,
+   "ci95_bootstrap_whole_scene": [
+    -0.00475,
+    -0.00190625
+   ],
+   "ci95_t": [
+    -0.004755208853418177,
+    -0.0019010411465818227
+   ],
+   "frac_zero": 0.93425,
+   "unit": "proportion (collision) or metres (path); multiply by 100 for pp or cm"
+  },
+  "B3D_minus_B3A_collision": {
+   "quantity": "B3D@0.05 - B3A@0.5 collision, complete cases",
+   "mean": 0.0153125,
+   "ci95_bootstrap_whole_scene": [
+    0.010796484374999998,
+    0.01984375
+   ],
+   "ci95_t": [
+    0.010662462356274615,
+    0.019962537643725384
+   ],
+   "frac_zero": 0.87875,
+   "unit": "proportion (collision) or metres (path); multiply by 100 for pp or cm"
+  }
+ },
+ "zero_path_difference_note": "H1: 731 of 4,000 scenes (18.275%) have an exactly zero per-scene path difference at full precision; the six-decimal CSV export makes 1,162 (29.05%) look identical.",
+ "strata_descriptive": {
+  "floor": {
+   "n": 2432,
+   "collision_rate": {
+    "B1": 0.3287160773026316,
+    "M2A@0.5": 0.06871916118421052,
+    "B3A@0.5": 0.08126027960526316,
+    "M2D@0.05": 0.0668688322368421,
+    "B3D@0.05": 0.10092002467105263
+   }
+  },
+  "raised": {
+   "n": 1568,
+   "collision_rate": {
+    "B1": 0.32497608418367346,
+    "M2A@0.5": 0.17159598214285715,
+    "B3A@0.5": 0.17753507653061223,
+    "M2D@0.05": 0.16597576530612246,
+    "B3D@0.05": 0.18610491071428573
+   }
+  }
  },
  "tests": {
   "A": {
    "label": "Part A (primary): H1 collision superiority, M2A vs B3A at nominal lambda 1",
-   "reject": true,
-   "log_e": 22.36926187140505,
-   "p_from_e": 1.9282041134088878e-10,
+   "null_hypothesis_rejected": true,
+   "log_e_value": 22.36926187140505,
+   "p_value_from_e": 1.9282041134088878e-10,
    "initial_level": 0.020000000000000004,
-   "local_level": 0.020000000000000004,
-   "tipping_point": 12
+   "final_level": 0.020000000000000004,
+   "one_sided_bound_at_final_level": -0.006403684609685183,
+   "tipping_point_scenes": 12
   },
   "B": {
    "label": "Part B: H1 path superiority on the CLIPPED per-scene difference (not the ordinary mean)",
-   "reject": true,
-   "log_e": 17.505204908416346,
-   "p_from_e": 2.4979635889992866e-08,
+   "null_hypothesis_rejected": true,
+   "log_e_value": 17.505204908416346,
+   "p_value_from_e": 2.4979635889992866e-08,
    "initial_level": 0.005000000000000001,
-   "local_level": 0.005000000000000001,
-   "tipping_point": 8
+   "final_level": 0.005000000000000001,
+   "one_sided_bound_at_final_level": -0.0206593423875209,
+   "tipping_point_scenes": 8
   },
   "H2": {
    "label": "safety secondary: H2 collision superiority, M2D vs B3D",
-   "reject": true,
-   "log_e": 61.194790688929686,
-   "p_from_e": 2.651185297067206e-27,
+   "null_hypothesis_rejected": true,
+   "log_e_value": 61.194790688929686,
+   "p_value_from_e": 2.651185297067206e-27,
    "initial_level": 0.0,
-   "local_level": 0.025,
-   "tipping_point": 41
+   "final_level": 0.025,
+   "one_sided_bound_at_final_level": -0.02126806972284204,
+   "tipping_point_scenes": 41
   },
   "H3": {
    "label": "safety secondary: H3 interaction I > 0 (collision)",
-   "reject": true,
-   "log_e": 21.41892075294985,
-   "p_from_e": 4.987477031491321e-10,
+   "null_hypothesis_rejected": true,
+   "log_e_value": 21.41892075294985,
+   "p_value_from_e": 4.987477031491321e-10,
    "initial_level": 0.0,
-   "local_level": 0.025,
-   "tipping_point": 13
+   "final_level": 0.025,
+   "one_sided_bound_at_final_level": -0.01230704783162606,
+   "tipping_point_scenes": 13
   }
  },
- "multiplicity": "graphical procedure (Bretz et al. 2009), one-sided FWER 0.025, initial weights A 0.8 / B 0.2, transitions A->H2->H3->B->A"
+ "multiplicity": "graphical procedure (Bretz et al. 2009), one-sided FWER 0.025, initial weights A 0.8 / B 0.2, transitions A->H2->H3->B->A",
+ "mirror_free_controls": {
+  "n": 200,
+  "note": "Collisions are evaluated only against the true mirror, so mirror-free scenes cannot register a collision; these controls measure false guidance activation and detours.",
+  "methods": {
+   "B1": {
+    "false_positive_guidance_rate": null,
+    "mean_path_minus_B1_m": null,
+    "path_mean_m": 4.5243688916011084
+   },
+   "M2A@0.5": {
+    "false_positive_guidance_rate": 0.015,
+    "mean_path_minus_B1_m": 0.0,
+    "path_mean_m": 4.5243688916011084
+   },
+   "B3A@0.5": {
+    "false_positive_guidance_rate": 0.015,
+    "mean_path_minus_B1_m": 0.0,
+    "path_mean_m": 4.5243688916011084
+   },
+   "M2D@0.05": {
+    "false_positive_guidance_rate": 0.025,
+    "mean_path_minus_B1_m": 0.0,
+    "path_mean_m": 4.5243688916011084
+   },
+   "B3D@0.05": {
+    "false_positive_guidance_rate": 0.025,
+    "mean_path_minus_B1_m": 0.0,
+    "path_mean_m": 4.5243688916011084
+   }
+  }
+ }
 }

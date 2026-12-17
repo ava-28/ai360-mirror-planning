@@ -2,7 +2,7 @@
 
 Pre-specified experiment, frozen on 2026-12-12 and run once with no deviation from the frozen design: no optional stopping, reruns, exclusions beyond the pre-specified rule, or changes to any test or α allocation. This file releases aggregate results only. The per-trajectory output, frozen inputs, scene metadata and configuration are kept private until the project is final; their SHA-256 hashes are listed at the end so they can be verified when released.
 
-`summary.json` holds the same aggregates in machine-readable form. Its point estimates were recomputed independently from the per-trajectory output and match the frozen analysis exactly. Its bootstrap intervals come from a separate resampling run (seed 0, 20,000 resamples) and can differ from the intervals below in the second decimal place.
+`summary.json` holds the same aggregates in machine-readable form, copied from the frozen analysis output (proportions and metres). The collision rates, mean paths, paired differences and exact-zero counts were also recomputed independently from the per-trajectory and per-scene records and match. The figures in `docs/figures/confirm_*.png` use intervals from a separate resampling run and can differ from the intervals below in the second decimal place.
 
 ## Design
 
@@ -20,16 +20,16 @@ Pre-specified experiment, frozen on 2026-12-12 and run once with no deviation fr
 
 ## Decisions
 
-One-sided exact e-tests for bounded means; p = min(1, 1/E); graphical multiplicity procedure (Bretz et al., 2009) at one-sided FWER 0.025.
+One-sided exact e-tests for bounded means; p = min(1, 1/E), rounded below to two significant figures; graphical multiplicity procedure (Bretz et al., 2009) at one-sided FWER 0.025. Each row names the improvement tested; the null hypothesis is that it does not hold, and "rejected" refers to that null hypothesis.
 
-| Hypothesis | log E | valid p | initial level | final level | rejected |
+| Hypothesis (alternative) | log E | valid p | initial level | final level | null rejected |
 |---|---|---|---|---|---|
-| A: collision, M2A@0.5 < B3A@0.5 | 22.37 | 1.9 × 10⁻¹⁰ | 0.020 | 0.020 | yes |
-| B: clipped (±5 m) path length, M2A@0.5 < B3A@0.5 | 17.51 | 2.5 × 10⁻⁸ | 0.005 | 0.005 | yes |
-| H2: collision, M2D@0.05 < B3D@0.05 | 61.19 | 2.7 × 10⁻²⁷ | 0 | 0.025 | yes |
-| H3: interaction I > 0 | 21.42 | 5.0 × 10⁻¹⁰ | 0 | 0.025 | yes |
+| A: collision, M2A@0.5 < B3A@0.5 | 22.37 | ≈ 1.9 × 10⁻¹⁰ | 0.020 | 0.020 | yes |
+| B: clipped (±5 m) path length, M2A@0.5 < B3A@0.5 | 17.51 | ≈ 2.5 × 10⁻⁸ | 0.005 | 0.005 | yes |
+| H2: collision, M2D@0.05 < B3D@0.05 | 61.19 | ≈ 2.7 × 10⁻²⁷ | 0 | 0.025 | yes |
+| H3: interaction I > 0 | 21.42 | ≈ 5.0 × 10⁻¹⁰ | 0 | 0.025 | yes |
 
-A and B were rejected at their initial levels; their weight then passed to H2 and from H2 to H3.
+The null hypotheses of A and B were rejected at their initial levels; their weight then passed to H2, and from H2 to H3, whose null hypotheses were also rejected.
 
 ## Collision rate and path length (4,000 mirror scenes)
 
@@ -45,7 +45,7 @@ Per-path collision indicators are averaged within a scene, then over scenes.
 
 ## Paired contrasts
 
-95% whole-scene bootstrap intervals, descriptive and not multiplicity-adjusted.
+95% whole-scene bootstrap intervals (10,000 resamples), descriptive and not multiplicity-adjusted.
 
 | Contrast | Absolute difference | 95% CI | Relative |
 |---|---|---|---|
@@ -58,7 +58,9 @@ Per-path collision indicators are averaged within a scene, then over scenes.
 
 The last two rows suggest the H3 interaction mostly reflects binary guidance worsening under the D configuration rather than probability weighting improving.
 
-No per-scene path difference exceeded 5 m (largest 2.37 m), so the clipped and ordinary mean differences coincide in this sample. The confirmatory claim concerns the clipped estimand only. All guided methods take 20-24 cm longer paths than unguided B1.
+No per-scene path difference exceeded 5 m (largest 2.37 m), so the clipped and ordinary mean differences coincide in this sample. The confirmatory claim concerns the clipped estimand only.
+
+Exact-zero differences: in 731 of 4,000 scenes (18.275%) the M2A − B3A per-scene path difference is exactly zero at full precision (M2D − B3D: 491, 12.275%). An export that rounds path lengths to six decimals shows 1,162 (29.05%) and 853 apparently identical scenes; the difference is rounding only. All guided methods take 20-24 cm longer paths than unguided B1.
 
 ## Strata (descriptive, not pre-specified)
 
@@ -69,7 +71,7 @@ No per-scene path difference exceeded 5 m (largest 2.37 m), so the clipped and o
 
 ## Mirror-free controls (200 scenes)
 
-0% collisions for every method. False guidance activation in 3 of 200 scenes (A methods) and 5 of 200 (D methods); mean path minus B1 = 0.000 m for every method.
+Collisions are evaluated only against the true mirror, so these scenes cannot register a collision (0% for every method by construction). False guidance activation in 3 of 200 scenes (A methods) and 5 of 200 (D methods); mean path minus B1 = 0.000 m for every method.
 
 ## Sensitivity (pre-specified, not decisive)
 
