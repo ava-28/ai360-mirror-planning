@@ -6,9 +6,9 @@
 
 Mirrors are a known failure case for camera-based navigation: an RGB camera sees the reflected room, so a mirror can look like open floor. This project feeds a mirror detector's output into a diffusion path planner in simulation and tests, in a pre-specified experiment, whether keeping the detector's calibrated probabilities is better than thresholding them.
 
-<img src="docs/media/diffusion_planner.gif" alt="Animation of 16 sampled paths per method being denoised from random noise into smooth paths: unguided paths (grey) end with every path hitting the mirror; binary-guided (orange) and probability-guided (blue) paths bend around the detected mirror and none hit it" width="100%">
+<a href="docs/media/diffusion_planner.mp4"><img src="docs/media/diffusion_planner.gif" alt="Animation of 16 sampled paths per method being denoised from random noise into smooth paths: unguided paths (grey) end with every path hitting the mirror; binary-guided (orange) and probability-guided (blue) paths bend around the detected mirror and none hit it" width="100%"></a>
 
-*The project's own sampler on a real confirmatory scene: 16 paths per method start from **identical** random noise and are denoised over 500 reverse-diffusion steps. Unguided paths (B1) all hit the mirror; paths guided by the binary (B3A) or calibrated-probability (M2A) floor map avoid it. Every frame is a recorded sampler state, not an interpolation. The scene was selected by a fixed rule (mirror on the floor; neither guided method collides; B1 collides most) to show the mechanism and is **not typical**: over 4,000 scenes the collision rates are 32.7%, 11.9% and 10.9%. Static version and verification: [docs/RESULTS.md](docs/RESULTS.md#diffusion-animation).*
+*The project's own sampler on a real confirmatory scene: 16 paths per method start from **identical** random noise and are denoised over 500 reverse-diffusion steps. Unguided paths (B1) all hit the mirror; paths guided by the binary (B3A) or calibrated-probability (M2A) floor map avoid it. Every frame is a recorded sampler state, not an interpolation. The scene was selected by a fixed rule (mirror on the floor; neither guided method collides; B1 collides most) to show the mechanism and is **not typical**: over 4,000 scenes the collision rates are 32.7%, 11.9% and 10.9%. Video version: [diffusion_planner.mp4](docs/media/diffusion_planner.mp4); static version and verification: [docs/RESULTS.md](docs/RESULTS.md#diffusion-animation).*
 
 ## Research question
 
@@ -45,7 +45,7 @@ Full tables, strata, controls, random scenes and exploratory experiments: [docs/
 
 *Stages are coloured by role. Every thumbnail is a real intermediate output from the animated scene. The planner sees only the noisy image and what is computed from it; the clean render and the true mirror geometry (dashed) are used only to generate the scene and to score collisions. Editable vector version: [architecture.svg](docs/figures/architecture.svg).*
 
-The planner's prior is an analytic Gaussian mixture over five smooth path templates, so the diffusion score is computed exactly rather than learned; this isolates the guidance term from score-network error. The sampler is NumPy and runs on the CPU; detector training and inference use PyTorch on CUDA, Apple MPS or the CPU. Formulation and module map: [docs/METHOD.md](docs/METHOD.md).
+The planner's prior is an analytic Gaussian mixture over five smooth path templates, so the diffusion score is computed exactly rather than learned; this isolates the guidance term from score-network error. The sampler is NumPy and runs on the CPU; detector training and inference use PyTorch on CUDA, Apple MPS or the CPU. Formulation and module map: [docs/METHOD.md](docs/METHOD.md). One scene followed from pixels to paths, panel by panel: [docs/RESULTS.md](docs/RESULTS.md#from-pixels-to-paths).
 
 | Method | Floor-map values | Role |
 |---|---|---|
@@ -55,12 +55,6 @@ The planner's prior is an analytic Gaussian mixture over five smooth path templa
 | B3D@0.05, M2D@0.05 | binary / probability, wider decoupled support | secondary comparisons |
 
 Within each pair, the two methods share **the same support cells and floor geometry** and differ only in the values on the map.
-
-## From pixels to paths
-
-<img src="docs/figures/perception_to_planning.png" alt="Nine panels for one scene: clean render, noisy detector input, ground-truth mirror mask, detector probability before and after temperature scaling with an identical 0.5 boundary, contact points per image column, projected floor maps with probability and binary values, and the stored planned paths with the true mirror base" width="100%">
-
-*One scene, end to end. Panels tagged "ground truth" are never seen by the planner. Temperature scaling (T = 0.811) sharpens the probabilities but leaves the 0.5 boundary unchanged, so which image columns count and where they land on the floor do not depend on T; only the floor-map values in panel 7 do. In this scene most floor cells have values near 1, so the two maps look alike; 13% of the cells are below 0.9 (lowest 0.51, the lighter cells), and there the probability map repels paths less strongly than the binary map.*
 
 ## Safety and path cost
 

@@ -118,6 +118,7 @@ results/logs/*.log
 
 # Simulation videos and bulk renders
 *.mp4
+!docs/media/diffusion_planner.mp4
 *.mov
 *.avi
 *.mkv

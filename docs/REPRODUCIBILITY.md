@@ -85,7 +85,7 @@ python -m experiments.visualization.architecture_diagram --data-root /path/to/re
 python -m experiments.visualization.diffusion_animation  --data-root /path/to/research/folder --out docs/media
 ```
 
-All four were run for this release (Linux VM, Python 3.10, NumPy 2.2.6, Matplotlib 3.10, ffmpeg for the GIF and MP4). `results_figures` first checks every per-method and per-stratum rate it draws against the frozen analysis and stops if one differs. `diffusion_animation` re-runs the sampler on one scene and writes `animation_provenance.json`, which compares its final paths with the stored records ([RESULTS.md](RESULTS.md#diffusion-animation)). The MP4 (about 9 MB) is not stored in the repository.
+All four were run for this release (Linux VM, Python 3.10, NumPy 2.2.6, Matplotlib 3.10, ffmpeg for the GIF and MP4). `results_figures` first checks every per-method and per-stratum rate it draws against the frozen analysis and stops if one differs. `diffusion_animation` re-runs the sampler on one scene and writes `animation_provenance.json`, which compares its final paths with the stored records ([RESULTS.md](RESULTS.md#diffusion-animation)). The animation is stored as a GIF (4.3 MB, shown in the README) and an MP4 (1280 × 574, 4.3 MB).
 
 ## Seeds
 

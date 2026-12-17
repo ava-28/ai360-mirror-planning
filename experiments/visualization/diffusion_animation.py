@@ -210,7 +210,7 @@ def render(run, out, fps=12, hold_start=0.8, hold_end=3.0, gif_width=720):
         n += 1
     # MP4 (H.264), and a GIF with one shared palette
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(tmp / "f%04d.png"),
-                    "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-preset", "slow", "-crf", "23",
+                    "-vf", "scale=1280:-2:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "24",
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out / "diffusion_planner.mp4")], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(tmp / "f%04d.png"),
                     "-vf", f"scale={gif_width}:-1:flags=lanczos,palettegen=max_colors=64:stats_mode=full",

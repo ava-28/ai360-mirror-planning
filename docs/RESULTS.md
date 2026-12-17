@@ -88,6 +88,12 @@ The configuration and scene metadata for this set are not released yet; their SH
 
 Collisions are evaluated only against the true mirror, so mirror-free scenes cannot register a collision (0% for every method by construction). The controls measure false guidance: it activated in 3 of 200 scenes for the A methods and 5 of 200 for the D methods, and the mean path minus B1 was 0.000 m for every method.
 
+## From pixels to paths
+
+<img src="figures/perception_to_planning.png" alt="Nine panels for one scene: clean render, noisy detector input, ground-truth mirror mask, detector probability before and after temperature scaling with an identical 0.5 boundary, contact points per image column, projected floor maps with probability and binary values, and the stored planned paths with the true mirror base" width="100%">
+
+*One scene, end to end. Panels tagged "ground truth" are never seen by the planner. Temperature scaling (T = 0.811) sharpens the probabilities but leaves the 0.5 boundary unchanged, so which image columns count and where they land on the floor do not depend on T; only the floor-map values in panel 7 do. In this scene most floor cells have values near 1, so the two maps look alike; 13% of the cells are below 0.9 (lowest 0.51, the lighter cells), and there the probability map repels paths less strongly than the binary map.*
+
 ## Diffusion animation
 
 The README animation is drawn by `experiments/visualization/diffusion_animation.py`. It runs the project's own sampler on one stored confirmatory scene and records the state after every reverse-diffusion step. The recording loop repeats the arithmetic and random-number stream of `planning/integration/guided_planner.sample`, which is imported and run unchanged beside it; it changes no scientific code or frozen record.
@@ -106,7 +112,7 @@ The stored confirmatory run used macOS (arm64); this re-run used Linux (arm64), 
 
 <img src="figures/diffusion_planner_static.png" alt="Grid of recorded sampler states: rows B1, B3A, M2A; columns initial noise, two intermediate steps and the final paths with collision counts" width="100%">
 
-*Static version of the animation: four recorded states per method (initial noise, two intermediate steps, final paths). Crosses mark where colliding paths come closest to the mirror. The MP4 version is not stored in the repository.*
+*Static version of the animation: four recorded states per method (initial noise, two intermediate steps, final paths). Crosses mark where colliding paths come closest to the mirror. Video version: [diffusion_planner.mp4](media/diffusion_planner.mp4).*
 
 ## Selected scene examples
 
