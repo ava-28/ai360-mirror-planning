@@ -23,7 +23,7 @@ Each hypothesis is one-sided. The **null hypothesis** is that the stated improve
 
 log E is the natural logarithm of the e-value. The p-values are rounded to two significant figures (exact frozen values: A 1.9282 × 10⁻¹⁰, B 2.4980 × 10⁻⁸, H2 2.6512 × 10⁻²⁷, H3 4.9875 × 10⁻¹⁰). The decision rule is: reject the null hypothesis iff E ≥ 1 / level, equivalently p = min(1, 1/E) ≤ level.
 
-The null hypotheses of A and B were rejected at their initial levels; their weight then passed to H2, and from H2 to H3, whose null hypotheses were also rejected.
+A and B were rejected at their initial levels; their weight then passed to H2, and from H2 to H3.
 
 ## Tests
 
@@ -41,7 +41,7 @@ Tipping points (the number of scenes whose outcome would have to reverse to undo
 
 ## Intervals
 
-The 95% intervals in the tables are whole-scene bootstrap intervals (10,000 resamples, seed 20270101). They are **descriptive and not multiplicity-adjusted**; decisions use the e-tests only. The figures in `docs/figures/confirm_*.png` were drawn from a separate resampling run, so their intervals can differ from the tables in the second decimal.
+The 95% intervals for paired contrasts, in the tables and in `docs/figures/confirm_contrasts.png`, are the frozen analysis's whole-scene bootstrap intervals (10,000 resamples, seed 20270101). They are **descriptive and not multiplicity-adjusted**; decisions use the e-tests only. The per-method and per-stratum intervals in `confirm_methods.png`, `safety_efficiency.png` and `strata.png` are not part of the frozen analysis: they were computed for those figures (whole-scene percentile bootstrap, 10,000 resamples, seed 0) and are descriptive.
 
 ## Sensitivity analyses (pre-specified, not decisive)
 

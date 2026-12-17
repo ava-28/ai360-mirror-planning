@@ -74,6 +74,19 @@ python -m experiments.paired_stats
 
 Detector training and inference use CUDA, Apple MPS or the CPU, whichever is available (`perception/training/train.py`, `perception/inference/predict.py`).
 
+## Figures and animation
+
+The README and `docs/` figures and the animation are drawn by `experiments/visualization/` from the stored confirmatory records. Those records are private until the project is final, so these scripts run only where they exist; they read the research folder without writing to it and write figures to `--out`.
+
+```bash
+python -m experiments.visualization.results_figures      --data-root /path/to/research/folder --out docs/figures
+python -m experiments.visualization.perception_breakdown --data-root /path/to/research/folder --out docs/figures
+python -m experiments.visualization.architecture_diagram --data-root /path/to/research/folder --out docs/figures
+python -m experiments.visualization.diffusion_animation  --data-root /path/to/research/folder --out docs/media
+```
+
+All four were run for this release (Linux VM, Python 3.10, NumPy 2.2.6, Matplotlib 3.10, ffmpeg for the GIF and MP4). `results_figures` first checks every per-method and per-stratum rate it draws against the frozen analysis and stops if one differs. `diffusion_animation` re-runs the sampler on one scene and writes `animation_provenance.json`, which compares its final paths with the stored records ([RESULTS.md](RESULTS.md#diffusion-animation)). The MP4 (about 9 MB) is not stored in the repository.
+
 ## Seeds
 
 Dataset scenes are seeded by split (train seeds 0-3,999; the other splits use disjoint ranges in `configs/dataset_v1.json`). Image noise and the sampler are seeded by a scene's position in the frozen scene list, so results do not depend on worker count or execution order. Detector fine-tuning uses seeds 0, 1 and 2; planning uses the seed-0 detector.
@@ -86,7 +99,7 @@ Dataset scenes are seeded by split (train seeds 0-3,999; the other splits use di
 | Detector training and calibration code | yes | weights are not committed; retrain with `scripts/overnight_e1.sh` |
 | Planner, projection, guidance, confirmatory pipeline code | yes | `experiments/confirm/` |
 | E1-E5 summary tables and figures | yes | `results/` |
-| Confirmatory summary tables and figures | yes | `results/summary_confirmatory/`, `docs/figures/confirm_*.png` |
+| Confirmatory summary tables, figures and figure scripts | yes | `results/summary_confirmatory/`, `docs/figures/`, `experiments/visualization/` (scripts need the private records) |
 | Confirmatory configuration, scene metadata, frozen inputs and logits | **no** | held back until the project is final; SHA-256 hashes published |
 | Per-trajectory confirmatory outputs | **no** | as above |
 | Detector checkpoint | **no** | large; checkpoint file hashes recorded in the frozen design |
@@ -108,9 +121,9 @@ The confirmatory numbers therefore **cannot yet be reproduced end to end from pu
 ├── guidance/             log-survival guidance (method 2)
 ├── trajectory_planner/   analytic GMM prior, VP-SDE, exact score, Tweedie, sampler, tests
 ├── planning/integration/ guided reverse sampler connecting perception to the planner
-├── experiments/          E1, E2-E5, held-out, ablation and confirmatory pipelines
+├── experiments/          E1-E5, held-out, ablation and confirmatory pipelines; visualization/ figure scripts
 ├── scripts/              entry points (dataset validation, overnight runs, Colab packing)
 ├── tests/                calibration and projection tests
 ├── results/              E1-E5 tables and figures; confirmatory summary
-└── docs/                 method, results, statistics, reproducibility; figures
+└── docs/                 method, results, statistics, reproducibility; figures and animation
 ```

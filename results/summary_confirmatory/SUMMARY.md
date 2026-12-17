@@ -2,7 +2,7 @@
 
 Pre-specified experiment, frozen on 2026-12-12 and run once with no deviation from the frozen design: no optional stopping, reruns, exclusions beyond the pre-specified rule, or changes to any test or α allocation. This file releases aggregate results only. The per-trajectory output, frozen inputs, scene metadata and configuration are kept private until the project is final; their SHA-256 hashes are listed at the end so they can be verified when released.
 
-`summary.json` holds the same aggregates in machine-readable form, copied from the frozen analysis output (proportions and metres). The collision rates, mean paths, paired differences and exact-zero counts were also recomputed independently from the per-trajectory and per-scene records and match. The figures in `docs/figures/confirm_*.png` use intervals from a separate resampling run and can differ from the intervals below in the second decimal place.
+`summary.json` holds the same aggregates in machine-readable form, copied from the frozen analysis output (proportions and metres). The collision rates, mean paths, paired differences and exact-zero counts were also recomputed independently from the per-trajectory and per-scene records and match. `docs/figures/confirm_contrasts.png` shows the intervals below; the per-method intervals in `docs/figures/confirm_methods.png` were computed separately for that figure (descriptive).
 
 ## Design
 

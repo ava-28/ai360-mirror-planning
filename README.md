@@ -4,7 +4,11 @@
 
 [![tests](https://github.com/ava-28/ai360-mirror-planning/actions/workflows/tests.yml/badge.svg)](https://github.com/ava-28/ai360-mirror-planning/actions/workflows/tests.yml)
 
-Mirrors are a known failure case for camera-based navigation: an RGB camera sees the reflected room, so a mirror can look like open floor. This project builds a simulated perception-to-planning pipeline and tests one question in a pre-specified experiment.
+Mirrors are a known failure case for camera-based navigation: an RGB camera sees the reflected room, so a mirror can look like open floor. This project feeds a mirror detector's output into a diffusion path planner in simulation and tests, in a pre-specified experiment, whether keeping the detector's calibrated probabilities is better than thresholding them.
+
+<img src="docs/media/diffusion_planner.gif" alt="Animation of 16 sampled paths per method being denoised from random noise into smooth paths: unguided paths (grey) end with every path hitting the mirror; binary-guided (orange) and probability-guided (blue) paths bend around the detected mirror and none hit it" width="100%">
+
+*The project's own sampler on a real confirmatory scene: 16 paths per method start from **identical** random noise and are denoised over 500 reverse-diffusion steps. Unguided paths (B1) all hit the mirror; paths guided by the binary (B3A) or calibrated-probability (M2A) floor map avoid it. Every frame is a recorded sampler state, not an interpolation. The scene was selected by a fixed rule (mirror on the floor; neither guided method collides; B1 collides most) to show the mechanism and is **not typical**: over 4,000 scenes the collision rates are 32.7%, 11.9% and 10.9%. Static version and verification: [docs/RESULTS.md](docs/RESULTS.md#diffusion-animation).*
 
 ## Research question
 
@@ -12,7 +16,7 @@ When a mirror detector guides a diffusion path planner, does keeping the detecto
 
 ## Main findings
 
-Confirmatory experiment, run once from a frozen protocol on 4,000 new simulated mirror scenes (image noise std 0.05, nominal guidance strength λ = 1, 16 sampled paths per scene):
+Confirmatory experiment, run once from a frozen protocol on 4,000 new simulated mirror scenes (image noise std 0.05, nominal guidance strength λ = 1, 16 sampled paths per scene, 500 sampler steps):
 
 | | Binary guidance (B3A) | Probability guidance (M2A) | Difference, M2A − B3A (95% CI) |
 |---|---|---|---|
@@ -27,51 +31,42 @@ Unguided planning (B1), for scale: 32.73% collisions, mean path 4.522 m.
 - The effects are **statistically clear but practically small**: about 1 percentage point of collisions, and about 3 cm on paths of about 4.7 m (0.7%).
 - Every guided method takes 20 to 24 cm longer paths than unguided planning, so the path result compares two kinds of guidance, not guidance against none.
 - On clean images, an earlier, smaller exploratory run (E2, 104 mirror scenes) estimated a similar difference (−1.0 pp) but with an interval that included zero (−3.1 to +0.1 pp). The confirmatory test covers one image-noise level only.
-- The confidence intervals are descriptive whole-scene bootstrap intervals; decisions used the pre-specified e-tests.
+- The intervals are descriptive whole-scene bootstrap intervals; decisions used the pre-specified e-tests.
 
-Full tables, strata, controls and exploratory experiments: [docs/RESULTS.md](docs/RESULTS.md).
+<img src="docs/figures/trajectory_examples.png" alt="Four selected scenes, each shown as the noisy detector input with the predicted mirror outline above a top-down floor view with the floor map, true mirror base and 16 stored paths per method: one where both guided methods succeed, one where probability guidance is better, one where binary guidance is better, and one raised mirror where both fail" width="100%">
 
-## Key visualizations
+*Four **selected** scenes, one per outcome, chosen by fixed rules including counterexamples ([rules](docs/RESULTS.md#selected-scene-examples)). Top: the detector's actual noisy input, with the predicted mirror outline (p = 0.5). Bottom: floor map built from the detector (purple), true mirror base (black; used only to score collisions), and the 16 stored paths per method, with the number that hit the mirror. In the last scene the mirror is raised 15 cm, which breaks the floor-contact assumption, and both guided methods fail.*
 
-<img src="docs/figures/confirm_methods.png" alt="Collision rate and extra path length for each method in the confirmatory experiment" width="850">
-
-*Collision rate (left) and extra path length relative to unguided planning (right) per method, with 95% whole-scene bootstrap intervals; 4,000 confirmatory scenes. This figure's intervals come from a resampling run separate from the frozen analysis and can differ from the tables in the second decimal.*
-
-<img src="docs/figures/confirm_gallery_random.png" alt="Eight randomly drawn confirmatory scenes with sampled paths for B1, B3A and M2A" width="850">
-
-*Eight confirmatory scenes **drawn at random**, with no condition on the outcome. Top: detector mirror probability over the noisy input image. Bottom: 16 sampled paths per method (grey: unguided B1; black: binary B3A; blue: probability-weighted M2A), the projected floor map (blue dots) and the true mirror base (orange); colliding paths out of 16 are printed above each map. Random scenes include failures: in one, every method collides in all 16 paths.*
+Full tables, strata, controls, random scenes and exploratory experiments: [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Architecture
 
-```text
-MuJoCo scene (seeded) ── render RGB 256×256, add image noise
-        │
-SegFormer-B0 mirror logits ── temperature scaling (T fitted on validation)
-        │
-Column support + contact row ── back-project through the camera onto a 2 cm floor grid, dilate by the robot radius
-        │
-Floor map p_c ── M2: calibrated probabilities · B3: binary
-        │
-Log-survival guidance ── gradient applied at the Tweedie estimate of the clean path
-        │
-Guided reverse VP-SDE ── analytic Gaussian-mixture prior, 500 steps, 16 paths
-        │
-Exact clearance to the true mirror, path length
-```
+<img src="docs/figures/architecture.png" alt="Pipeline diagram with real thumbnails from one scene. Top row: procedural MuJoCo scene, noisy RGB camera image, SegFormer-B0 mirror detector, temperature scaling, support and contact rows, back-projection with dilation onto a floor grid. Bottom row: binary or probability floor-map values, log-survival guidance at the Tweedie estimate, guided reverse diffusion, sampled trajectories, collision evaluation, and a separate dashed ground-truth box that feeds only the evaluation" width="100%">
 
-The planner's prior is an analytic Gaussian mixture over smooth path templates, so the diffusion score is computed exactly rather than learned; this isolates the guidance term from score-network error. The diffusion sampler is NumPy and runs on the CPU. Detector training and inference use PyTorch and select CUDA, Apple MPS or the CPU, whichever is available. Formulation and module map: [docs/METHOD.md](docs/METHOD.md).
+*Stages are coloured by role. Every thumbnail is a real intermediate output from the animated scene. The planner sees only the noisy image and what is computed from it; the clean render and the true mirror geometry (dashed) are used only to generate the scene and to score collisions. Editable vector version: [architecture.svg](docs/figures/architecture.svg).*
 
-## Methods overview
+The planner's prior is an analytic Gaussian mixture over five smooth path templates, so the diffusion score is computed exactly rather than learned; this isolates the guidance term from score-network error. The sampler is NumPy and runs on the CPU; detector training and inference use PyTorch on CUDA, Apple MPS or the CPU. Formulation and module map: [docs/METHOD.md](docs/METHOD.md).
 
 | Method | Floor-map values | Role |
 |---|---|---|
 | B1 | none (no guidance) | unguided reference |
 | B3A@0.5 | binary, support threshold 0.5 | binary-mask baseline |
 | **M2A@0.5** | calibrated probability, support threshold 0.5 | probability-weighted guidance |
-| B3D@0.05 | binary, wider decoupled support | secondary comparison |
-| M2D@0.05 | calibrated probability, wider decoupled support | secondary comparison |
+| B3D@0.05, M2D@0.05 | binary / probability, wider decoupled support | secondary comparisons |
 
-Within each pair (A or D), the two methods share **the same support cells and floor geometry** and differ only in the values on the map. The decoupled (D) construction is defined in [docs/METHOD.md](docs/METHOD.md#methods-and-baselines).
+Within each pair, the two methods share **the same support cells and floor geometry** and differ only in the values on the map.
+
+## From pixels to paths
+
+<img src="docs/figures/perception_to_planning.png" alt="Nine panels for one scene: clean render, noisy detector input, ground-truth mirror mask, detector probability before and after temperature scaling with an identical 0.5 boundary, contact points per image column, projected floor maps with probability and binary values, and the stored planned paths with the true mirror base" width="100%">
+
+*One scene, end to end. Panels tagged "ground truth" are never seen by the planner. Temperature scaling (T = 0.811) sharpens the probabilities but leaves the 0.5 boundary unchanged, so which image columns count and where they land on the floor do not depend on T; only the floor-map values in panel 7 do. In this scene most floor cells have values near 1, so the two maps look alike; 13% of the cells are below 0.9 (lowest 0.51, the lighter cells), and there the probability map repels paths less strongly than the binary map.*
+
+## Safety and path cost
+
+<img src="docs/figures/safety_efficiency.png" alt="Scatter of collision rate against extra path length relative to unguided planning for B3A, M2A, B3D and M2D with 95% intervals; the probability-weighted methods sit lower and further left than the binary methods" width="520">
+
+*Collision rate against extra path length relative to unguided planning, at the one guidance strength tested (λ = 1); lower-left means fewer collisions and shorter paths. Bars are 95% whole-scene bootstrap intervals for each method separately (descriptive). They are not the paired comparison: the inference uses per-scene paired differences ([contrasts](docs/RESULTS.md#confirmatory-results)). This is not a trade-off curve across guidance strengths, and nothing here shows that one method is better at other settings.*
 
 ## Limitations
 
@@ -102,30 +97,27 @@ pip install -r requirements.txt
 python environment/scenes/generate_dataset.py --preview 16
 ```
 
-Generating the full dataset, validating it, training the detector and running the exploratory planning experiments are described in [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md), which marks the commands that were run in a clean clone and those that were only inspected.
+Full setup (dataset generation and validation, detector training, exploratory planning runs) is in [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md), which marks the commands that were run in a clean clone and those that were only inspected.
 
-## Reproducibility status
+## Reproducibility and documentation
 
 | | Public | Reproducible from this repository |
 |---|---|---|
 | Dataset v1 generator, configuration and split files | yes | yes, regenerated from seeds |
 | Detector training, calibration and evaluation code | yes | yes, by retraining (weights are not committed) |
-| Planner, projection, guidance and confirmatory pipeline code | yes | the code runs; see below for the confirmatory numbers |
+| Planner, projection, guidance and confirmatory pipeline code | yes | the code runs; the confirmatory numbers need the inputs below |
 | Exploratory results E1-E5 (tables and figures) | yes | yes |
-| Confirmatory summary, figures and SHA-256 hashes of private artifacts | yes | summary only |
+| Confirmatory summary, figures, figure scripts and SHA-256 hashes of private artifacts | yes | summary only |
 | Confirmatory configuration, scene metadata, frozen inputs, per-path outputs, detector checkpoint | **no** | **not yet** |
 
-The confirmatory numbers cannot yet be reproduced end to end from public files: the analysis code is public, but its frozen inputs are held back until the project is final. Their SHA-256 hashes are published in [results/summary_confirmatory/](results/summary_confirmatory/SUMMARY.md#integrity-sha-256-of-private-artifacts) so they can be checked when released.
-
-## Documentation
+The confirmatory analysis code is public, but its frozen inputs are held back until the project is final; their SHA-256 hashes are published in [results/summary_confirmatory/](results/summary_confirmatory/SUMMARY.md#integrity-sha-256-of-private-artifacts). The figure and animation scripts (`experiments/visualization/`) need those inputs too.
 
 | Document | Contents |
 |---|---|
+| [docs/RESULTS.md](docs/RESULTS.md) | confirmatory tables and figures, strata, controls, scene galleries, animation verification, detector results, exploratory experiments |
 | [docs/METHOD.md](docs/METHOD.md) | mathematical formulation, pipeline and module map, methods and baselines, references |
-| [docs/RESULTS.md](docs/RESULTS.md) | confirmatory design and tables, strata, controls, exploratory experiments, figures |
 | [docs/STATISTICS.md](docs/STATISTICS.md) | hypotheses, e-tests, multiplicity, intervals, sensitivity analyses |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | environments, full setup, tests, seeds, public and private artifacts, repository layout |
-| [results/summary_confirmatory/](results/summary_confirmatory/SUMMARY.md) | released confirmatory summary (Markdown and JSON) and integrity hashes |
 | [PROJECT_GUIDELINES.md](PROJECT_GUIDELINES.md) | course policy, attribution and the relationship to MATH 448 |
 
 ## Attribution
