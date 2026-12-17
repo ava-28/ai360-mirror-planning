@@ -1,0 +1,105 @@
+{
+ "source": "Recomputed from the private per-trajectory output (results/confirm/analysis/per_trajectory.csv.gz, sha256 c52c1a7a2cbfce2967837c0dcffb93581f53fb2bdf4a2310291b143bc58ebc04); test decisions copied from the frozen analysis (analysis.json, sha256 e24ce3441b24ccd079fb01a215718aa4a0a277198db17f14f5dffdfd179547c8).",
+ "design": {
+  "n_mirror_scenes": 4000,
+  "n_mirror_free_controls": 200,
+  "pool": "10,000 generated scenes, seeds 40000-49999",
+  "skipped_goal_in_footprint": 150,
+  "corruption": "noise_0.05",
+  "lambda": 1.0,
+  "temperature": 0.811215776211417,
+  "steps": 500,
+  "paths_per_scene": 16,
+  "detector": "SegFormer-B0 fine-tuned, seed 0",
+  "failed_runs": 0
+ },
+ "collision_rate_percent": {
+  "B1": 32.725,
+  "B3A@0.5": 11.9,
+  "B3D@0.05": 13.431,
+  "M2A@0.5": 10.905,
+  "M2D@0.05": 10.572
+ },
+ "mean_path_m": {
+  "B1": 4.5217,
+  "B3A@0.5": 4.7593,
+  "B3D@0.05": 4.7583,
+  "M2A@0.5": 4.7257,
+  "M2D@0.05": 4.7257
+ },
+ "contrasts_bootstrap_note": "95% whole-scene bootstrap, 20,000 resamples, descriptive, not multiplicity-adjusted",
+ "contrasts": {
+  "A_collision_pp_M2A_minus_B3A": {
+   "estimate": -0.995,
+   "ci95": [
+    -1.26,
+    -0.74
+   ]
+  },
+  "A_relative_percent": -8.36,
+  "B_clipped_path_cm_M2A_minus_B3A": {
+   "estimate": -3.352,
+   "ci95": [
+    -3.95,
+    -2.78
+   ]
+  },
+  "H2_collision_pp_M2D_minus_B3D": {
+   "estimate": -2.859,
+   "ci95": [
+    -3.37,
+    -2.36
+   ]
+  },
+  "H3_interaction_pp": {
+   "estimate": 1.864,
+   "ci95": [
+    1.42,
+    2.33
+   ]
+  }
+ },
+ "mirror_free_controls": {
+  "collision_rate_percent": 0.0,
+  "max_abs_path_diff_vs_B1_m": 0.0
+ },
+ "tests": {
+  "A": {
+   "label": "Part A (primary): H1 collision superiority, M2A vs B3A at nominal lambda 1",
+   "reject": true,
+   "log_e": 22.36926187140505,
+   "p_from_e": 1.9282041134088878e-10,
+   "initial_level": 0.020000000000000004,
+   "local_level": 0.020000000000000004,
+   "tipping_point": 12
+  },
+  "B": {
+   "label": "Part B: H1 path superiority on the CLIPPED per-scene difference (not the ordinary mean)",
+   "reject": true,
+   "log_e": 17.505204908416346,
+   "p_from_e": 2.4979635889992866e-08,
+   "initial_level": 0.005000000000000001,
+   "local_level": 0.005000000000000001,
+   "tipping_point": 8
+  },
+  "H2": {
+   "label": "safety secondary: H2 collision superiority, M2D vs B3D",
+   "reject": true,
+   "log_e": 61.194790688929686,
+   "p_from_e": 2.651185297067206e-27,
+   "initial_level": 0.0,
+   "local_level": 0.025,
+   "tipping_point": 41
+  },
+  "H3": {
+   "label": "safety secondary: H3 interaction I > 0 (collision)",
+   "reject": true,
+   "log_e": 21.41892075294985,
+   "p_from_e": 4.987477031491321e-10,
+   "initial_level": 0.0,
+   "local_level": 0.025,
+   "tipping_point": 13
+  }
+ },
+ "multiplicity": "graphical procedure (Bretz et al. 2009), one-sided FWER 0.025, initial weights A 0.8 / B 0.2, transitions A->H2->H3->B->A"
+}
